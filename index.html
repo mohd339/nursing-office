@@ -162,7 +162,7 @@ tbody tr[data-id]{cursor:pointer}
 .pal button[aria-pressed=true]{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 35%,transparent)}
 .drop{border:2px dashed var(--teal);border-radius:14px;padding:22px;text-align:center;background:var(--mint)}
 .drop input{max-width:420px;margin:10px auto 0;display:block;background:var(--card)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:99px;padding:3px 6px 3px 12px;background:var(--bg);font-weight:700;font-size:14px}.chips .chip button{min-height:26px;padding:0 8px;border-radius:99px}
 .chips button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:6px 12px;min-height:40px;font-weight:700;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--navy);color:var(--card);border-color:var(--navy)}
 .msg{font-weight:800;color:var(--teal);min-height:1.4em}
@@ -423,15 +423,17 @@ function applyEntry(){
   return use.length<list.length?`حُللت جداول شهر ${month} فقط (${use.length}). الجداول من أشهر أخرى تُحلل عند اختيار أحدها.`:''}
 
 /* ---------- access, roles and permissions ---------- */
-const FEATS=[['dashboard','لوحة المتابعة'],['chain','سلسلة الأثر'],['hours','ساعات العمل'],['leak','التسرب من الجداول'],['hr','البيانات الأساسية: عرض التحليل'],['hrUpload','البيانات الأساسية: رفع الملف'],['hrRules','قواعد تصنيف الجهات'],['safety','بلاغات السلامة'],['comp','الكفاءات والتراخيص'],['visits','الزيارات والخطط التحسينية'],['agents','الموظفون الافتراضيون'],['entry','إدخال جداول المناوبات'],['entryComp','إدخال الكفاءات والتراخيص'],['entryInc','إدخال بلاغات السلامة'],['imports','مركز الاستيراد'],['library','مكتبة الملفات الداعمة'],['export','تصدير البيانات'],['admin','الإدارة والصلاحيات']];
+const FEATS=[['dashboard','لوحة المتابعة'],['chain','سلسلة الأثر'],['hours','ساعات العمل'],['leak','التسرب من الجداول'],['hr','البيانات الأساسية: عرض التحليل'],['hrUpload','البيانات الأساسية: رفع الملف'],['hrRules','قواعد تصنيف الجهات'],['safety','بلاغات السلامة'],['comp','الكفاءات والتراخيص'],['visits','الزيارات والخطط التحسينية'],['agents','الموظفون الافتراضيون'],['entry','إدخال جداول المناوبات'],['entryComp','إدخال الكفاءات والتراخيص'],['entryInc','إدخال بلاغات السلامة'],['imports','مركز الاستيراد'],['library','مكتبة الملفات الداعمة'],['export','تصدير البيانات'],['users','إنشاء الحسابات وإدارتها'],['admin','الإدارة والصلاحيات']];
 const LV=['لا يظهر','عرض','عرض وتعديل'];
 const allP=v=>Object.fromEntries(FEATS.map(f=>[f[0],v]));
 const DEF_ROLES={
- reg_dir:{name:'مدير إدارة التمريض بالتجمع',scope:'region',perms:allP(2)},
- reg_team:{name:'فريق إدارة التمريض بالتجمع',scope:'region',perms:{...allP(2),admin:0}},
- fac_dir:{name:'مدير التمريض في المنشأة',scope:'facility',perms:{...allP(1),hrUpload:0,hrRules:0,visits:2,entry:2,entryComp:2,entryInc:2,imports:2,library:2,admin:0}},
- fac_sup:{name:'مشرف تمريض أو رئيس قسم',scope:'facility',perms:{...allP(0),dashboard:1,chain:1,hours:1,safety:1,comp:1,visits:1,entry:2,entryComp:2,entryInc:2,imports:1,library:1}},
- viewer:{name:'مُطّلع',scope:'region',perms:{...allP(0),dashboard:1,chain:1,hours:1,safety:1,comp:1,visits:1,agents:1}}};
+ reg_dir:{name:'مدير إدارة التمريض بالتجمع',scope:'region',rank:100,perms:allP(2)},
+ reg_team:{name:'فريق إدارة التمريض بالتجمع',scope:'region',rank:90,perms:{...allP(2),admin:0}},
+ fac_dir:{name:'مدير التمريض في المستشفى',scope:'facility',rank:50,perms:{...allP(1),hrUpload:0,hrRules:0,visits:2,entry:2,entryComp:2,entryInc:2,imports:2,library:2,users:2,admin:0}},
+ phc_head:{name:'رئيس تمريض المركز الصحي',scope:'facility',rank:40,perms:{...allP(1),hrUpload:0,hrRules:0,visits:2,entry:2,entryComp:2,entryInc:2,imports:2,library:2,users:2,admin:0}},
+ fac_sup:{name:'مشرف تمريض',scope:'facility',rank:30,perms:{...allP(0),dashboard:1,chain:1,hours:1,safety:1,comp:1,visits:1,entry:2,entryComp:2,entryInc:2,imports:1,library:1}},
+ dept_head:{name:'رئيس قسم',scope:'facility',rank:20,perms:{...allP(0),dashboard:1,chain:1,hours:1,safety:1,comp:1,visits:1,entry:2,entryComp:2,entryInc:2,imports:1,library:1}},
+ viewer:{name:'مُطّلع',scope:'region',rank:10,perms:{...allP(0),dashboard:1,chain:1,hours:1,safety:1,comp:1,visits:1,agents:1}}};
 const clone=o=>JSON.parse(JSON.stringify(o));
 let ACC={mode:'local',me:null,admin:true,role:'reg_dir',facs:null,roles:clone(DEF_ROLES),members:[],audit:[],library:[],myLib:[],myAudit:[],note:'',loading:false};
 let USER=null,DB=null,ASSETS=null,Q=Promise.resolve();
@@ -441,7 +443,8 @@ const can=(f,l=1)=>lvl(f)>=l;
 function scopeMatch(a,b){const A=facKey(a),B=facKey(b);if(!A.size||!B.size)return nz(a)===nz(b);let i=0;for(const w of A)if(B.has(w))i++;return i/Math.min(A.size,B.size)>=.5}
 const inScope=fac=>!ACC.facs||ACC.facs.some(x=>scopeMatch(x,fac));
 const TF={dashboard:'dashboard',chain:'chain',hours:'hours',leak:'leak',hr:'hr',safety:'safety',comp:'comp',visits:'visits',agents:'agents',entry:'entry','entry-comp':'entryComp','entry-inc':'entryInc',imports:'imports',admin:'admin'};
-const canTab=k=>k==='entry'?(can('entry')||can('entryComp')||can('entryInc')):can(TF[k]);
+const canUsers=()=>ACC.mode==='supa'&&(can('admin',2)||can('users',2));
+const canTab=k=>k==='entry'?(can('entry')||can('entryComp')||can('entryInc')):k==='admin'?(can('admin')||canUsers()):can(TF[k]);
 function logAct(act,detail){if(ACC.mode==='supa'){SB.from('audit').insert({act,detail:String(detail??'').slice(0,200)}).then(()=>{});return}if(!DB||!ACC.me||!ACC.myAuditReady)return;ACC.myAudit=[{at:Date.now(),act,detail:String(detail??'').slice(0,200)},...ACC.myAudit].slice(0,200);const e=ACC.myAudit;queue(()=>DB.doc('audit/'+ACC.me).set({entries:e})).catch(()=>{})}
 function applyScope(){if(!HR)return;HR.recs=HR.all.filter(r=>inScope(r.actFac)||inScope(r.offFac));hrAnalyze()}
 let pending=false;const isLogin=()=>ACC.mode==='login';
@@ -475,9 +478,9 @@ let uHits=[];
 function vAdmin(){
   const ed=isMgr(), roles=ACC.roles, rk=Object.keys(roles);
   const me=ACC.mode==='supa'?`<p>أنت: <b dir="ltr">${esc(ACC.myMem?.username||'')}</b> · الدور: <b>${esc(roles[ACC.role]?.name||'بلا دور')}</b>${ACC.facs?` · النطاق: ${ACC.facs.map(esc).join('، ')||'لم تُحدد منشأة'}`:' · النطاق: كل المنشآت'}</p>`:ACC.mode==='shared'?`<p>أنت: <b data-uname="${esc(ACC.me||'')}">…</b> · الدور: <b>${ACC.admin?'مالك أو محرر المنصة (كل الصلاحيات)':esc(roles[ACC.role]?.name||'بلا دور')}</b>${ACC.facs?` · النطاق: ${ACC.facs.map(esc).join('، ')||'لم تُحدد منشأة'}`:' · النطاق: كل المنشآت'}</p>`:`<p class="finding">وضع محلي</p><p class="note">الصفحة مفتوحة خارج Claude أو لم تصلها الصلاحيات المشتركة، فكل الأقسام ظاهرة ولا يُحفظ شيء من الصلاحيات أو المكتبة. ${esc(ACC.note)}</p>`;
-  if(!can('admin'))return `<div class="panel"><h2>الإعدادات</h2>${me}</div>${ACC.mode==='supa'?myPwPanel():''}`;
+  if(!can('admin'))return `<div class="panel"><h2>${canUsers()?'الحسابات والإعدادات':'الإعدادات'}</h2>${me}</div>${ACC.mode==='supa'?myPwPanel()+(canUsers()?membersSupa():''):''}`;
   return `<div class="panel"><h2>الإدارة والصلاحيات</h2>${me}</div>
-  ${ACC.mode==='supa'?myPwPanel()+(ed?membersSupa():''):''}${ACC.mode==='shared'&&ACC.admin?`<div class="panel"><h2>الأعضاء وأدوارهم</h2>
+  ${ACC.mode==='supa'?myPwPanel()+(canUsers()?membersSupa():'')+(can('admin',2)?facilitiesPanel():''):''}${ACC.mode==='shared'&&ACC.admin?`<div class="panel"><h2>الأعضاء وأدوارهم</h2>
    <p class="note">ابحث عن الشخص بالاسم وأضفه بدور. أدوار المنشآت تحتاج تحديد المنشأة أو المنشآت التي يراها العضو، مفصولة بفاصلة.</p>
    <div class="grid"><label>بحث بالاسم<input id="usearch" autocomplete="off" placeholder="اكتب اسم الزميل"></label><label>الدور عند الإضافة<select id="newRole">${rk.map(k=>`<option value="${esc(k)}">${esc(roles[k].name)}</option>`).join('')}</select></label></div>
    <div class="chips" id="ures" style="margin-top:8px"></div>
@@ -506,7 +509,7 @@ function vAdmin(){
   ${isMgr()?`<div class="panel"><h2>سجل التغييرات</h2>${ACC.audit.length?`<div class="scroll"><table class="stack"><thead><tr><th>الوقت</th><th>المستخدم</th><th>الإجراء</th><th>التفاصيل</th></tr></thead><tbody>${ACC.audit.map(a=>`<tr><td class="n">${new Date(a.at).toLocaleString('ar-SA-u-ca-gregory-nu-latn',{dateStyle:'short',timeStyle:'short'})}</td><td data-uname="${esc(a.uid)}">…</td><td>${esc(a.act)}</td><td>${esc(a.detail)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">لا تغييرات مسجلة بعد.</p>'}</div>`:''}`;
 }
 async function saveMatrix(){if(ACC.mode==='supa'){const {error}=await SB.from('app_config').update({roles:ACC.roles,updated_at:new Date().toISOString(),updated_by:ACC.me}).eq('id',1);if(error)throw error;logAct('تعديل مصفوفة الصلاحيات',Object.values(ACC.roles).map(r=>r.name).join('، '));refreshSupa();return}if(!DB||!ACC.admin)return;await queue(()=>DB.doc('config/access').set({roles:ACC.roles,at:Date.now(),by:ACC.me}));logAct('تعديل مصفوفة الصلاحيات',Object.values(ACC.roles).map(r=>r.name).join('، '))}
-async function setMember(id,data,act){if(ACC.mode==='supa'){const {error}=await SB.from('members').update(data).eq('user_id',id);if(error)throw error;logAct(act,(ACC.unames[id]||'')+(data.role?' · '+(ACC.roles[data.role]?.name||''):'')+(data.facs?' · '+data.facs.join('، '):''));await reloadSupaLists();safeRender();return}if(!DB||!ACC.admin)return;const m=ACC.members.find(x=>x.id===id)||{};const nd={role:m.role||'viewer',facs:m.facs||[],active:m.active!==false,...data,by:ACC.me,at:Date.now()};await queue(()=>DB.doc('members/'+id).set(nd));logAct(act,(ACC.roles[nd.role]?.name||'')+(nd.facs.length?' · '+nd.facs.join('، '):''))}
+async function setMember(id,data,act){if(ACC.mode==='supa'){try{await fn({action:'update',user_id:id,...data})}finally{await reloadSupaLists();safeRender()}return}if(!DB||!ACC.admin)return;const m=ACC.members.find(x=>x.id===id)||{};const nd={role:m.role||'viewer',facs:m.facs||[],active:m.active!==false,...data,by:ACC.me,at:Date.now()};await queue(()=>DB.doc('members/'+id).set(nd));logAct(act,(ACC.roles[nd.role]?.name||'')+(nd.facs.length?' · '+nd.facs.join('، '):''))}
 
 /* ---------- import center ---------- */
 async function readTable(file){await loadXLSX();const wb=await readWB(file);let best=[];for(const n of wb.SheetNames){const a=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:null});if(a.length>best.length)best=a}return best.filter(r=>r&&r.some(v=>v!=null&&v!==''))}
@@ -619,9 +622,11 @@ async function loadSupa(session){
   refreshSupa();await reloadSupaLists();render()}
 function refreshSupa(){const m=ACC.myMem;ACC.role=m&&m.active!==false&&ACC.roles[m.role]?m.role:null;ACC.facs=ACC.role&&ACC.roles[ACC.role].scope==='facility'?(m.facs||[]):null;applyScope()}
 async function reloadSupaLists(){
-  if(can('admin',2)){const [mm,au]=await Promise.all([SB.from('members').select('*').order('created_at'),SB.from('audit').select('*').order('at',{ascending:false}).limit(80)]);
-    ACC.members=(mm.data||[]).map(x=>({...x,id:x.user_id}));for(const x of ACC.members)ACC.unames[x.user_id]=x.username;
-    ACC.audit=(au.data||[]).map(a=>({at:Date.parse(a.at),act:a.act,detail:a.detail,uid:a.actor}))}
+  {const {data}=await SB.from('facilities').select('*').order('type').order('name');ACC.facilities=data||[]}
+  if(canUsers()){const {data}=await SB.from('members').select('*').order('created_at');
+    ACC.members=(data||[]).map(x=>({...x,id:x.user_id}));for(const x of ACC.members)ACC.unames[x.user_id]=x.username}
+  if(can('admin',2)){const {data}=await SB.from('audit').select('*').order('at',{ascending:false}).limit(80);
+    ACC.audit=(data||[]).map(a=>({at:Date.parse(a.at),act:a.act,detail:a.detail,uid:a.actor}))}
   if(can('library')){const {data}=await SB.from('library').select('*').order('created_at',{ascending:false});ACC.library=(data||[]).map(x=>({id:x.id,title:x.title,kind:x.kind,fac:x.fac,size:x.size,name:x.file_name,path:x.path,uid:x.owner,at:Date.parse(x.created_at)}))}}
 const fn=async body=>{const {data,error}=await SB.functions.invoke('admin-users',{body});if(error){let m=error.message;try{const j=await error.context.json();m=j.message||j.error||m}catch(e){}throw new Error(m)}return data};
 function vLogin(){return `<div class="panel" style="max-width:460px;margin:30px auto"><h2>تسجيل الدخول</h2>
@@ -633,20 +638,75 @@ function vLogin(){return `<div class="panel" style="max-width:460px;margin:30px 
   <label style="display:block;margin-top:10px">اسم المستخدم (إنجليزي)<input id="bu" required dir="ltr" autocomplete="username"></label>
   <label style="display:block;margin-top:10px">كلمة المرور (8 خانات على الأقل)<input id="bp" type="password" required minlength="8" dir="ltr" autocomplete="new-password"></label>
   <div class="row" style="margin-top:12px"><button class="btn">إنشاء حساب المدير</button></div><p class="msg" id="bmsg"></p></form></details></div>`}
-function membersSupa(){const roles=ACC.roles,rk=Object.keys(roles);
-  return `<div class="panel"><h2>الحسابات وأدوارها</h2>
-   <p class="note">أنشئ حسابًا لكل مستخدم باسم مستخدم وكلمة مرور مؤقتة، وأرسلها له بطريقة آمنة. يقدر يغيّرها بعد الدخول من هذه الصفحة.</p>
-   <form id="newUF"><div class="grid"><label>اسم المستخدم (إنجليزي)<input id="nu" required dir="ltr" autocomplete="off" placeholder="rafha.nd"></label><label>كلمة مرور مؤقتة<input id="np" type="password" required minlength="8" dir="ltr" autocomplete="new-password"></label>
-   <label>الدور<select id="nr">${rk.map(k=>`<option value="${esc(k)}">${esc(roles[k].name)}</option>`).join('')}</select></label><label>المنشآت (لأدوار المنشأة)<input id="nf" list="facl2" placeholder="مستشفى رفحاء العام"></label></div>
+const rankOf=k=>Number(ACC.roles[k]?.rank||0);
+function manageRoles(){const r=ACC.roles,mine=rankOf(ACC.role),reg=r[ACC.role]?.scope==='region';return Object.keys(r).filter(k=>can('admin',2)||(rankOf(k)<mine&&(reg||(r[k].scope==='facility'&&Number(r[k].perms?.users||0)<2)))).sort((a,b)=>rankOf(b)-rankOf(a))}
+function myFacList(){const all=(ACC.facilities||[]).map(f=>f.name);const list=all.length?all:[...new Set([...(HR?HR.all.map(r=>r.actFac):[]),...Object.values(E.units).map(u=>u.fac).filter(Boolean)])];return ACC.facs?list.filter(f=>ACC.facs.includes(f)).concat(ACC.facs.filter(f=>!list.includes(f))):list}
+function genPw(){const c='ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789',a=new Uint32Array(10);crypto.getRandomValues(a);return [...a].map(x=>c[x%c.length]).join('')}
+const facType=f=>((ACC.facilities||[]).find(x=>x.name===f)?.type)||(/مركز/.test(f)?'مركز صحي':'مستشفى');
+function defRoleFor(f){const mr=manageRoles();if(can('admin',2)||ACC.roles[ACC.role]?.scope==='region'){const k=facType(f)==='مركز صحي'?'phc_head':'fac_dir';if(mr.includes(k))return k}return mr.includes('dept_head')?'dept_head':mr[mr.length-1]}
+let UF={q:'',fac:''};
+function membersSupa(){const roles=ACC.roles,mr=manageRoles(),facs=myFacList(),fs=ACC.facs;
+  const facSel=(id,val,any)=>facs.length?`<select id="${id}" aria-label="المنشأة">${any?'<option value="">— بلا منشأة (لأدوار التجمع) —</option>':''}${facs.map(f=>`<option ${f===val?'selected':''}>${esc(f)}</option>`).join('')}</select>`:`<input id="${id}" value="${esc(val||'')}" placeholder="اسم المنشأة">`;
+  const q=UF.q.toLowerCase(),list=ACC.members.filter(m=>(!q||m.username.includes(q))&&(!UF.fac||(m.facs||[]).includes(UF.fac)));
+  const pending=ACC.members.filter(m=>m.must_change&&m.id!==ACC.me).length;
+  const rowsHint=fs?'rn.head.icu, '+esc(fs[0]||'المنشأة'):'rafha.nd, مستشفى رفحاء العام';
+  return `<div class="panel"><h2>إنشاء الحسابات</h2>
+   <p class="note">${fs?`تنشئ حسابات لمنشأتك فقط (${fs.map(esc).join('، ')})، وبأدوار أقل من دورك.`:'تنشئ حسابات مديري التمريض في المستشفيات ورؤساء التمريض في المراكز الصحية، وهم بدورهم ينشئون حسابات رؤساء الأقسام في منشآتهم.'} كلمة المرور المؤقتة تولّدها الصفحة، وصاحب الحساب يغيّرها إلزاميًا في أول دخول.</p>
+   <h3>حساب واحد</h3>
+   <form id="newUF"><div class="grid"><label>اسم المستخدم (إنجليزي)<input id="nu" required dir="ltr" autocomplete="off" placeholder="${fs?'rn.head.er':'rafha.nd'}" pattern="[a-z0-9._\\-]{3,30}"></label>
+   <label>المنشأة${facSel('nf',fs?fs[0]:'',!fs)}</label>
+   <label>الدور<select id="nr">${mr.map(k=>`<option value="${esc(k)}">${esc(roles[k].name)}</option>`).join('')}</select></label></div>
    <div class="row" style="margin-top:10px"><button class="btn t">إنشاء الحساب</button></div></form>
-   <div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>اسم المستخدم</th><th>الدور</th><th>المنشآت</th><th>الحالة</th><th>كلمة المرور</th><th></th></tr></thead><tbody>
-   ${ACC.members.map(m=>`<tr><td class="n" dir="ltr"><b>${esc(m.username)}</b></td><td><select data-mrole="${esc(m.id)}" aria-label="الدور" ${m.id===ACC.me?'disabled':''}>${rk.map(k=>`<option value="${esc(k)}" ${k===m.role?'selected':''}>${esc(roles[k].name)}</option>`).join('')}</select></td>
-    <td>${roles[m.role]?.scope==='facility'?`<input data-mfacs="${esc(m.id)}" value="${esc((m.facs||[]).join('، '))}" list="facl2" aria-label="المنشآت">`:'<span class="src">كل المنشآت</span>'}</td>
-    <td>${m.id===ACC.me?'<span class="pill ok">أنت</span>':`<button class="btn g" data-mact="${esc(m.id)}" style="min-height:36px;padding:4px 10px">${m.active===false?'موقوف: تفعيل':'فعّال: إيقاف'}</button>`}</td>
-    <td>${m.id===ACC.me?'':`<button class="btn g" data-mpw="${esc(m.id)}" style="min-height:36px;padding:4px 10px">تعيين كلمة جديدة</button>`}</td>
-    <td>${m.id===ACC.me?'':`<button class="btn g" data-mdel="${esc(m.id)}" style="min-height:36px;padding:4px 10px">حذف</button>`}</td></tr>`).join('')}</tbody></table></div>
+   <h3 style="margin-top:18px">إنشاء جماعي</h3>
+   <p class="note">سطر لكل حساب: <b>اسم المستخدم، المنشأة</b>، ويمكن إضافة الدور ثالثًا. بدون دور يُختار تلقائيًا: ${fs?'رئيس قسم':'مدير التمريض للمستشفى، ورئيس التمريض للمركز الصحي'}. حتى 200 سطر في المرة.</p>
+   <textarea id="bulkT" rows="6" dir="auto" style="width:100%" placeholder="${rowsHint}"></textarea>
+   <div class="row" style="margin-top:8px"><button class="btn g" type="button" id="bulkPrev">معاينة</button><button class="btn t" type="button" id="bulkGo" disabled>إنشاء الحسابات</button></div>
+   <div id="bulkOut"></div>
+   <p class="msg" id="admmsg" role="status"></p></div>
+  <div class="panel"><h2>الحسابات (${ACC.members.length})</h2>
+   ${pending?`<p class="note">${pending} حساب لم يغيّر صاحبه كلمة المرور المؤقتة بعد.</p>`:''}
+   <div class="grid"><label>بحث باسم المستخدم<input id="ufq" dir="ltr" value="${esc(UF.q)}" autocomplete="off"></label><label>المنشأة<select id="uffac"><option value="">كل المنشآت</option>${facs.map(f=>`<option ${f===UF.fac?'selected':''}>${esc(f)}</option>`).join('')}</select></label></div>
+   <div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>اسم المستخدم</th><th>الدور</th><th>المنشأة</th><th>الحالة</th><th>كلمة المرور</th><th></th></tr></thead><tbody>
+   ${list.map(m=>{const self=m.id===ACC.me,opts=mr.includes(m.role)?mr:[m.role,...mr];return `<tr><td class="n" dir="ltr"><b>${esc(m.username)}</b>${m.must_change&&!self?' <span class="pill warn">مؤقتة</span>':''}</td>
+    <td>${self?esc(roles[m.role]?.name||m.role):`<select data-mrole="${esc(m.id)}" aria-label="الدور">${opts.map(k=>`<option value="${esc(k)}" ${k===m.role?'selected':''}>${esc(roles[k]?.name||k)}</option>`).join('')}</select>`}</td>
+    <td>${roles[m.role]?.scope==='facility'?(self||!can('admin',2)&&fs&&fs.length<2?esc((m.facs||[]).join('، ')):`<input data-mfacs="${esc(m.id)}" value="${esc((m.facs||[]).join('، '))}" list="facl2" aria-label="المنشأة">`):'<span class="src">كل المنشآت</span>'}</td>
+    <td>${self?'<span class="pill ok">أنت</span>':`<button class="btn g" data-mact="${esc(m.id)}" style="min-height:36px;padding:4px 10px">${m.active===false?'موقوف: تفعيل':'فعّال: إيقاف'}</button>`}</td>
+    <td>${self?'':`<button class="btn g" data-mpw="${esc(m.id)}" style="min-height:36px;padding:4px 10px">كلمة مؤقتة جديدة</button>`}</td>
+    <td>${self?'':`<button class="btn g" data-mdel="${esc(m.id)}" style="min-height:36px;padding:4px 10px">حذف</button>`}</td></tr>`}).join('')||'<tr><td colspan="6" class="note">لا حسابات مطابقة.</td></tr>'}</tbody></table></div>
    <div id="pwbox"></div>
-   <datalist id="facl2">${[...new Set([...(HR?HR.all.map(r=>r.actFac):[]),...Object.values(E.units).map(u=>u.fac).filter(Boolean)])].map(f=>`<option value="${esc(f)}">`).join('')}</datalist></div>`}
+   <datalist id="facl2">${facs.map(f=>`<option value="${esc(f)}">`).join('')}</datalist></div>`}
+function facilitiesPanel(){const F=ACC.facilities||[],h=F.filter(f=>f.type!=='مركز صحي').length;
+  return `<div class="panel"><h2>قائمة المنشآت (${h} مستشفى · ${F.length-h} مركز صحي)</h2>
+   <p class="note">تُختار المنشأة من هذه القائمة عند إنشاء الحسابات، فلا تختلف كتابة اسمها بين حساب وآخر. الصق سطرًا لكل منشأة، وأي اسم فيه كلمة "مركز" يُسجّل مركزًا صحيًا.</p>
+   <textarea id="facT" rows="5" dir="auto" style="width:100%" placeholder="مستشفى رفحاء العام&#10;مركز صحي ..."></textarea>
+   <div class="row" style="margin-top:8px"><button class="btn t" type="button" id="facAdd">إضافة</button>${HR?'<button class="btn g" type="button" id="facHR">إضافة من ملف البيانات الأساسية</button>':''}</div>
+   <div class="chips" style="margin-top:10px">${F.map(f=>`<span class="chip">${esc(f.name)} <button class="btn g" data-facdel="${f.id}" aria-label="حذف ${esc(f.name)}" style="min-height:26px;padding:0 6px">×</button></span>`).join('')||'<span class="note">القائمة فارغة.</span>'}</div>
+   <p class="msg" id="facmsg" role="status"></p></div>`}
+let BULK={rows:[],res:null};
+function bulkPreview(){const mr=manageRoles(),byName={};for(const k of Object.keys(ACC.roles))byName[ACC.roles[k].name]=k;
+  const lines=($('#bulkT').value||'').split(/\n/).map(l=>l.trim()).filter(Boolean).slice(0,200);
+  const seen=new Set(ACC.members.map(m=>m.username));
+  BULK.res=null;BULK.rows=lines.map(l=>{const p=l.split(/[,،\t]/).map(x=>x.trim());let [username,fac,role]=p;username=(username||'').toLowerCase();fac=fac||(ACC.facs&&ACC.facs.length===1?ACC.facs[0]:'');role=role?(ACC.roles[role]?role:byName[role]||role):defRoleFor(fac);
+    let err='';if(!/^[a-z0-9._-]{3,30}$/.test(username))err='اسم المستخدم: حروف إنجليزية صغيرة أو أرقام أو . _ - (3 إلى 30)';else if(seen.has(username))err='اسم المستخدم مكرر';else if(!mr.includes(role))err='دور غير مسموح لك';else if(ACC.roles[role].scope==='facility'&&!fac)err='المنشأة مطلوبة';else if(ACC.facs&&fac&&!ACC.facs.includes(fac))err='منشأة خارج نطاقك';else if(fac&&(ACC.facilities||[]).length&&!ACC.facilities.some(f=>f.name===fac))err='المنشأة ليست في قائمة المنشآت';
+    seen.add(username);return {username,fac,role,err}});
+  const ok=BULK.rows.filter(r=>!r.err).length;
+  $('#bulkOut').innerHTML=`<div class="scroll" style="margin-top:10px"><table class="stack"><thead><tr><th>اسم المستخدم</th><th>المنشأة</th><th>الدور</th><th>الفحص</th></tr></thead><tbody>${BULK.rows.map(r=>`<tr><td dir="ltr">${esc(r.username)}</td><td>${esc(r.fac||'—')}</td><td>${esc(ACC.roles[r.role]?.name||r.role||'')}</td><td>${r.err?`<span class="pill bad">${esc(r.err)}</span>`:'<span class="pill ok">جاهز</span>'}</td></tr>`).join('')}</tbody></table></div><p class="note">${ok} جاهز من ${BULK.rows.length}. الأسطر غير الجاهزة لن تُنشأ.</p>`;
+  $('#bulkGo').disabled=!ok}
+async function bulkRun(btn){const rows=BULK.rows.filter(r=>!r.err).map(r=>({...r,password:genPw()}));if(!rows.length)return;btn.disabled=true;msg('admmsg',`جارٍ إنشاء ${rows.length} حساب…`);
+  try{const out=await fn({action:'bulk',rows:rows.map(r=>({username:r.username,password:r.password,role:r.role,facs:r.fac?[r.fac]:[]}))});const map={};for(const x of out.results||[])map[x.username]=x;
+    BULK.res=rows.map(r=>({...r,ok:!!map[r.username]?.ok,message:map[r.username]?.message||''}));await reloadSupaLists();render();
+    const n=BULK.res.filter(r=>r.ok).length;
+    $('#bulkOut').innerHTML=`<div class="finding" style="margin-top:12px">أُنشئ ${n} من ${rows.length} حساب. كلمات المرور المؤقتة تظهر <b>هنا فقط وهذه المرة فقط</b>: نزّل الملف واحفظه في مكان آمن، ثم أرسل لكل شخص بياناته وحده.</div>
+     <div class="row" style="margin-top:8px"><button class="btn t" type="button" id="bulkCsv">تنزيل ملف الحسابات</button></div>
+     <div class="scroll" style="margin-top:10px"><table class="stack"><thead><tr><th>اسم المستخدم</th><th>المنشأة</th><th>الدور</th><th>كلمة المرور المؤقتة</th></tr></thead><tbody>${BULK.res.map(r=>`<tr><td dir="ltr">${esc(r.username)}</td><td>${esc(r.fac||'—')}</td><td>${esc(ACC.roles[r.role]?.name||'')}</td><td>${r.ok?`<code dir="ltr">${esc(r.password)}</code>`:`<span class="pill bad">${esc(r.message)}</span>`}</td></tr>`).join('')}</tbody></table></div>`;
+    msg('admmsg','')}catch(er){msg('admmsg',er.message);btn.disabled=false}}
+async function addFacilities(lines){const have=new Set((ACC.facilities||[]).map(f=>f.name));const rows=[...new Set(lines.map(l=>String(l).trim()).filter(Boolean))].filter(n=>!have.has(n)).slice(0,300).map(name=>({name,type:/مركز/.test(name)?'مركز صحي':'مستشفى'}));
+  if(!rows.length){msg('facmsg','لا أسماء جديدة.');return}const {error}=await SB.from('facilities').insert(rows);if(error){msg('facmsg','تعذر الحفظ: '+error.message);return}logAct('إضافة منشآت',rows.length+' منشأة');await reloadSupaLists();render();msg('facmsg',`أُضيفت ${rows.length} منشأة.`)}
+function vForcePw(){return `<div class="panel" style="max-width:480px;margin:30px auto"><h2>غيّر كلمة المرور المؤقتة</h2>
+  <p class="note">هذه أول مرة تدخل فيها بكلمة مرور مؤقتة. اختر كلمة مرور خاصة بك (8 خانات على الأقل) قبل المتابعة.</p>
+  <form id="forceF"><label style="display:block">كلمة المرور الجديدة<input id="fp1" type="password" minlength="8" required autocomplete="new-password" dir="ltr"></label>
+  <label style="display:block;margin-top:10px">أعد كتابتها<input id="fp2" type="password" minlength="8" required autocomplete="new-password" dir="ltr"></label>
+  <div class="row" style="margin-top:12px"><button class="btn t">حفظ ومتابعة</button><button class="btn g" type="button" id="logout">خروج</button></div><p class="msg" id="fpmsg" role="status"></p></form></div>`}
 function myPwPanel(){return `<div class="panel"><h2>تغيير كلمة المرور</h2><form id="myPwF" class="row"><input id="mp1" type="password" minlength="8" required autocomplete="new-password" dir="ltr" aria-label="كلمة المرور الجديدة" placeholder="كلمة المرور الجديدة" style="max-width:320px"><button class="btn g">حفظ</button><button class="btn g" type="button" id="logout">تسجيل الخروج</button></form><p class="msg" id="mpmsg"></p></div>`}
 
 
@@ -1011,10 +1071,11 @@ function vEntryInc(){
 const VIEWS={dashboard:vDashboard,chain:vChain,hours:vHours,leak:vLeak,hr:vHR,safety:vSafety,comp:vComp,visits:vVisits,agents:vAgents,entry:vEntry,'entry-comp':vEntryComp,'entry-inc':vEntryInc,imports:vImports,admin:vAdmin};
 const cur=()=>{const h=location.hash.slice(1);return VIEWS[h]?h:'dashboard'};
 function render(){pending=false;let v=cur();const vis=isLogin()?[]:TABS.filter(([k])=>canTab(k));
-  if(!can(TF[v]||v)&&!(v==='admin'&&ACC.mode==='supa'&&ACC.role)){const f=v.startsWith('entry')?['entry','entry-comp','entry-inc'].find(k=>can(TF[k])):null;v=f||(vis[0]?vis[0][0]:null)}
+  if(!(v==='admin'?canTab('admin'):can(TF[v]||v))&&!(v==='admin'&&ACC.mode==='supa'&&ACC.role)){const f=v.startsWith('entry')?['entry','entry-comp','entry-inc'].find(k=>can(TF[k])):null;v=f||(vis[0]?vis[0][0]:null)}
   const top=v&&v.startsWith('entry')?'entry':v;
-  $('#tabs').innerHTML=vis.map(([k,n])=>`<a href="#${k==='entry'&&!can('entry')?(can('entryComp')?'entry-comp':'entry-inc'):k}" ${k===top?'aria-current="page"':''}>${n}</a>`).join('');
-  $('#app').innerHTML=ACC.mode==='login'?vLogin():v?VIEWS[v]():vNoAccess();fillNames().then(()=>tr($('#app')));tr($('#app'));
+  $('#tabs').innerHTML=vis.map(([k,n])=>(k==='admin'&&!can('admin')&&(n='الحسابات'),`<a href="#${k==='entry'&&!can('entry')?(can('entryComp')?'entry-comp':'entry-inc'):k}" ${k===top?'aria-current="page"':''}>${n}</a>`)).join('');
+  const force=ACC.mode==='supa'&&ACC.myMem?.must_change;if(force)$('#tabs').innerHTML='';
+  $('#app').innerHTML=ACC.mode==='login'?vLogin():force?vForcePw():v?VIEWS[v]():vNoAccess();fillNames().then(()=>tr($('#app')));tr($('#app'));
   $('#sub').textContent=`المؤشرات وسلسلة الأثر على الطاقم وسلامة المرضى · ${fmt(day(0))} إلى ${fmt(day(DAYS-1))}`;
   const b=$('#badge');b.textContent=MODE==='real'?'بيانات مُدخلة':'بيانات تجريبية';b.className='badge'+(MODE==='real'?' real':'');const h1=document.querySelector('.top h1');h1.textContent='مكتب خدمات التمريض الافتراضي';tr(document.querySelector('header'));tr(document.querySelector('footer'));if(UI.lang==='en')$('#sub').textContent=`Indicators and impact chain on staff and patient safety · ${fmt(day(0))} – ${fmt(day(DAYS-1))}`;$('#kebab').setAttribute('aria-label',UI.lang==='en'?'Menu':'القائمة');
   save()}
@@ -1031,12 +1092,19 @@ document.addEventListener('click',e=>{
   else if(t.closest('[data-close]')&&!can('visits',2))return;
   if(t.id==='logout'){if(SB)SB.auth.signOut().finally(goLogin);return}
   if(x=t.closest('[data-libget]')){const it=ACC.library.find(z=>z.id===x.dataset.libget);if(!it||!SB)return;SB.storage.from('library').createSignedUrl(it.path,300,{download:it.name||true}).then(({data})=>{if(data?.signedUrl){const a=document.createElement('a');a.href=data.signedUrl;a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}});return}
-  if(x=t.closest('[data-mpw]')){const id=x.dataset.mpw;$('#pwbox').innerHTML=`<form id="pwF" class="row" style="margin-top:12px"><input type="hidden" id="pwid" value="${esc(id)}"><input id="pwv" type="password" minlength="8" required autocomplete="new-password" dir="ltr" placeholder="كلمة المرور الجديدة لـ ${esc(ACC.unames[id]||'')}" style="max-width:340px" aria-label="كلمة المرور الجديدة"><button class="btn g">حفظ</button></form>`;$('#pwv').focus();return}
+  if(x=t.closest('[data-mpw]')){const id=x.dataset.mpw,u=ACC.unames[id]||'';if(!x.dataset.sure){x.dataset.sure=1;x.textContent='تأكيد التعيين';return}const pw=genPw();x.disabled=true;fn({action:'reset',user_id:id,password:pw}).then(()=>{$('#pwbox').innerHTML=`<div class="finding" style="margin-top:12px">كلمة المرور المؤقتة لـ <b dir="ltr">${esc(u)}</b>: <code dir="ltr" style="font-size:18px">${esc(pw)}</code> <button class="btn g" type="button" data-copy="${esc(u+'\t'+pw)}">نسخ</button><br><span class="note">تظهر مرة واحدة فقط. أرسلها له بطريقة آمنة، وسيُطلب منه تغييرها عند الدخول.</span></div>`;return reloadSupaLists()}).catch(er=>{$('#pwbox').innerHTML='<p class="msg">'+esc(er.message)+'</p>'}).finally(()=>{x.disabled=false;x.textContent='كلمة مؤقتة جديدة';delete x.dataset.sure});return}
+  if(x=t.closest('[data-copy]')){navigator.clipboard?.writeText(x.dataset.copy).then(()=>{x.textContent='نُسخ'},()=>{});return}
+  if(t.id==='bulkPrev'){bulkPreview();return}
+  if(t.id==='bulkGo'){bulkRun(t);return}
+  if(t.id==='bulkCsv'){const rows=BULK.res||[];const csv='\ufeff'+'اسم المستخدم,المنشأة,الدور,كلمة المرور المؤقتة,النتيجة\n'+rows.map(r=>[r.username,r.fac,ACC.roles[r.role]?.name||r.role,r.ok?r.password:'',r.ok?'أُنشئ':r.message].map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='حسابات-جديدة.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return}
+  if(t.id==='facAdd'){addFacilities(($('#facT').value||'').split(/\n/));return}
+  if(t.id==='facHR'&&HR){addFacilities([...new Set(HR.all.map(r=>r.actFac).filter(Boolean))]);return}
+  if(x=t.closest('[data-facdel]')){if(!x.dataset.sure){x.dataset.sure=1;x.textContent='تأكيد';return}SB.from('facilities').delete().eq('id',+x.dataset.facdel).then(({error})=>{if(error){msg('facmsg','تعذر الحذف.');return}reloadSupaLists().then(render)});return}
   if(x=t.closest('[data-tpl]')){navigator.clipboard.writeText(TPLS[x.dataset.tpl]).then(()=>{x.textContent='نُسخ القالب'},()=>{x.textContent='تعذر النسخ'});return}
   if(t.id==='libup'){t.disabled=true;uploadLib().then(m=>{msg('libmsg',m);t.disabled=false},er=>{msg('libmsg',er?.message||'تعذر الرفع');t.disabled=false});return}
   if(x=t.closest('[data-libdel]')){if(!x.dataset.sure){x.dataset.sure=1;x.textContent='تأكيد الحذف';return}const [uid,id]=x.dataset.libdel.split('|');delLib(uid,id).catch(()=>{});return}
   if(x=t.closest('[data-addmem]')){const id=x.dataset.addmem;setMember(id,{role:$('#newRole').value,facs:[],active:true},'إضافة عضو').then(()=>msg('admmsg','أُضيف العضو.'),()=>msg('admmsg','تعذر الحفظ.'));uHits=[];$('#ures').innerHTML='';return}
-  if(x=t.closest('[data-mact]')){const m=ACC.members.find(z=>z.id===x.dataset.mact);setMember(m.id,{active:m.active===false},m.active===false?'تفعيل عضو':'إيقاف عضو').catch(()=>msg('admmsg','تعذر الحفظ.'));return}
+  if(x=t.closest('[data-mact]')){const m=ACC.members.find(z=>z.id===x.dataset.mact);setMember(m.id,{active:m.active===false},m.active===false?'تفعيل عضو':'إيقاف عضو').catch(er=>msg('admmsg',er.message||'تعذر الحفظ.'));return}
   if(x=t.closest('[data-mdel]')){if(!x.dataset.sure){x.dataset.sure=1;x.textContent='تأكيد';return}const id=x.dataset.mdel;if(ACC.mode==='supa'){fn({action:'delete',user_id:id}).then(()=>reloadSupaLists()).then(()=>render()).catch(er=>msg('admmsg',er.message));return}queue(()=>DB.doc('members/'+id).delete()).then(()=>logAct('حذف عضو','')).catch(()=>msg('admmsg','تعذر الحذف.'));return}
   if(x=t.closest('[data-rdel]')){const k=x.dataset.rdel;delete ACC.roles[k];render();msg('admmsg','حُذف الدور. اضغط حفظ المصفوفة لاعتماده.');return}
   if(t.id==='radd'){const n=$('#rname').value.trim();if(!n){msg('admmsg','اكتب اسم الدور.');return}ACC.roles['r'+Date.now().toString(36)]={name:n.slice(0,60),scope:$('#rscope').value,perms:{...allP(0),dashboard:1}};render();msg('admmsg','أُضيف الدور. حدد صلاحياته ثم اضغط حفظ المصفوفة.');return}
@@ -1078,8 +1146,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const r=e.target.closest?.('tr[data-id],td[data-e],td[data-cc]');if(r){e.preventDefault();r.click()}});
 document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.perm){const [k,f]=t.dataset.perm.split('|');ACC.roles[k].perms[f]=+t.value;return}
-  if(t.dataset.mrole){setMember(t.dataset.mrole,{role:t.value},'تغيير دور عضو').catch(()=>msg('admmsg','تعذر الحفظ.'));return}
-  if(t.dataset.mfacs){setMember(t.dataset.mfacs,{facs:t.value.split(/[,،]/).map(z=>z.trim()).filter(Boolean).slice(0,20)},'تحديد منشآت عضو').catch(()=>msg('admmsg','تعذر الحفظ.'));return}
+  if(t.dataset.mrole){setMember(t.dataset.mrole,{role:t.value},'تغيير دور عضو').catch(er=>msg('admmsg',er.message||'تعذر الحفظ.'));return}
+  if(t.id==='uffac'){UF.fac=t.value;render();return}
+  if(t.dataset.mfacs){setMember(t.dataset.mfacs,{facs:t.value.split(/[,،]/).map(z=>z.trim()).filter(Boolean).slice(0,20)},'تحديد منشآت عضو').catch(er=>msg('admmsg',er.message||'تعذر الحفظ.'));return}
   const imp={impSched:[importSched,'msgSched','entry'],impComp:[importComp,'msgComp','entryComp'],impInc:[importInc,'msgInc','entryInc'],impVis:[importVisits,'msgVis','visits']}[t.id];
   if(imp&&t.files[0]){if(!can(imp[2],2))return;msg(imp[1],'جارٍ القراءة…');imp[0](t.files[0]).then(m=>{msg(imp[1],m);t.value=''},er=>msg(imp[1],'تعذرت القراءة: '+(er?.message||'')));return}
   if(t.id==='hUnit'){hUnit=t.value;selN=null;render()}
@@ -1096,13 +1165,14 @@ document.addEventListener('submit',e=>{e.preventDefault();const g=i=>document.ge
   const id=e.target.id;
   if(id==='loginF'){const u=g('lu').toLowerCase(),pw=document.getElementById('lp').value;msg('lmsg','جارٍ الدخول…');SB.auth.signInWithPassword({email:u+'@'+UDOM,password:pw}).then(({data,error})=>{if(error){msg('lmsg','اسم المستخدم أو كلمة المرور غير صحيحة.');return}loadSupa(data.session)});return}
   if(id==='bootF'){msg('bmsg','جارٍ الإعداد…');const u=g('bu').toLowerCase(),pw=document.getElementById('bp').value;fn({action:'bootstrap',code:g('bc'),username:u,password:pw}).then(()=>SB.auth.signInWithPassword({email:u+'@'+UDOM,password:pw})).then(({data,error})=>{if(error)throw error;loadSupa(data.session)}).catch(er=>msg('bmsg',er.message));return}
-  if(id==='newUF'){const facs=g('nf').split(/[,،]/).map(z=>z.trim()).filter(Boolean);fn({action:'create',username:g('nu').toLowerCase(),password:document.getElementById('np').value,role:g('nr'),facs}).then(()=>reloadSupaLists()).then(()=>{render();msg('admmsg','أُنشئ الحساب.')}).catch(er=>{msg('admmsg',er.message)});return}
+  if(id==='newUF'){const u=g('nu').toLowerCase(),role=g('nr'),f=g('nf'),facs=f?[f]:[];if(ACC.roles[role]?.scope==='facility'&&!facs.length){msg('admmsg','اختر المنشأة لهذا الدور.');return}const pw=genPw();msg('admmsg','جارٍ الإنشاء…');fn({action:'create',username:u,password:pw,role,facs}).then(()=>reloadSupaLists()).then(()=>{render();$('#bulkOut').innerHTML=`<div class="finding" style="margin-top:12px">أُنشئ الحساب <b dir="ltr">${esc(u)}</b> (${esc(ACC.roles[role]?.name||'')}${facs.length?' · '+esc(facs[0]):''}). كلمة المرور المؤقتة: <code dir="ltr" style="font-size:18px">${esc(pw)}</code> <button class="btn g" type="button" data-copy="${esc(u+'\t'+pw)}">نسخ</button><br><span class="note">تظهر مرة واحدة فقط. أرسلها لصاحب الحساب بطريقة آمنة.</span></div>`}).catch(er=>{msg('admmsg',er.message)});return}
+  if(id==='forceF'){const a=document.getElementById('fp1').value,b=document.getElementById('fp2').value;if(a!==b){msg('fpmsg','الكلمتان غير متطابقتين.');return}msg('fpmsg','جارٍ الحفظ…');SB.auth.updateUser({password:a}).then(({error})=>{if(error){msg('fpmsg','تعذر التغيير: '+(/same|different/i.test(error.message)?'اختر كلمة غير المؤقتة.':error.message));return}return fn({action:'pw_changed'}).then(()=>{ACC.myMem.must_change=false;render()})}).catch(er=>msg('fpmsg',er.message));return}
   if(id==='pwF'){fn({action:'reset',user_id:g('pwid'),password:document.getElementById('pwv').value}).then(()=>{$('#pwbox').innerHTML='<p class="msg">تم تعيين كلمة المرور الجديدة.</p>'}).catch(er=>{$('#pwbox').insertAdjacentHTML('beforeend','<p class="msg">'+esc(er.message)+'</p>')});return}
-  if(id==='myPwF'){SB.auth.updateUser({password:document.getElementById('mp1').value}).then(({error})=>msg('mpmsg',error?'تعذر التغيير: '+error.message:'تم تغيير كلمة المرور.'));return}
+  if(id==='myPwF'){SB.auth.updateUser({password:document.getElementById('mp1').value}).then(({error})=>{msg('mpmsg',error?'تعذر التغيير: '+error.message:'تم تغيير كلمة المرور.');if(!error)fn({action:'pw_changed'}).catch(()=>{})});return}
   if(e.target.id==='addF'&&can('visits',2)){plan.push({id:Math.max(0,...plan.map(p=>p.id))+1,f:g('vf'),dom:g('vd'),pri:g('vp'),obs:g('vo'),act:g('va'),own:g('vw'),v:0,due:Math.max(1,+g('vdue')||30),closed:null});persistPlan();render()}
   if(e.target.id==='incF'&&can('entryInc',2)){E.inc.push({date:g('iDate'),unit:g('iUnit'),slot:g('iSlot'),type:g('iType'),nid:g('iNid').slice(0,20)});persist();render();msg('emsg','')}});
 function persistPlan(){try{localStorage.setItem('vno-plan-v1',JSON.stringify(plan))}catch(e){}save()}
-document.addEventListener('input',e=>{if(e.target.id!=='usearch'||!USER)return;USER.search(e.target.value.trim()).then(h=>{const box=$('#ures');if(!box)return;const have=new Set(ACC.members.map(m=>m.id));box.innerHTML='';for(const p of h){if(!p.id)continue;const b=document.createElement('button');b.dataset.addmem=p.id;b.disabled=have.has(p.id);b.textContent=(p.name||'مستخدم')+(have.has(p.id)?' (عضو)':' + إضافة');box.appendChild(b)}})});
+document.addEventListener('input',e=>{if(e.target.id==='ufq'){UF.q=e.target.value.trim().toLowerCase();clearTimeout(UF.t);UF.t=setTimeout(()=>{render();const i=$('#ufq');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},250);return}if(e.target.id!=='usearch'||!USER)return;USER.search(e.target.value.trim()).then(h=>{const box=$('#ures');if(!box)return;const have=new Set(ACC.members.map(m=>m.id));box.innerHTML='';for(const p of h){if(!p.id)continue;const b=document.createElement('button');b.dataset.addmem=p.id;b.disabled=have.has(p.id);b.textContent=(p.name||'مستخدم')+(have.has(p.id)?' (عضو)':' + إضافة');box.appendChild(b)}})});
 document.addEventListener('focusin',e=>{if(e.target.id==='usearch'&&USER&&!e.target.value)e.target.dispatchEvent(new Event('input',{bubbles:true}))});
 addEventListener('hashchange',render);
 addEventListener('claude:export',e=>{if(!can('export'))return;const v=cur();if(v==='hr'&&HR)e.detail.setRows?.('table',HR.recs.filter(r=>r.cat==='out'||r.cat==='rev').map(r=>({'الرقم':r.emp,'المسمى':r.title,'المؤهل':r.qual,'منشأة الوظيفة':r.offFac,'المنشأة الفعلية':r.actFac,'الجهة الفعلية':r.unit,'التصنيف':CAT[r.cat][0]})));
