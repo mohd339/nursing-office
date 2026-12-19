@@ -56,14 +56,25 @@ a{color:var(--teal)}
  .top h1{font-size:20px;line-height:1.25;padding-top:8px}.top .sub{display:none}
  .top .badge{font-size:11.5px;padding:3px 8px}.hside{gap:6px}
  #kebab{width:40px;height:40px;border-radius:10px}
- .tabs{margin-top:8px}.tabs a{padding:8px 12px;min-height:40px;font-size:14.5px}
+ .tabs{margin-top:8px;gap:2px}.tabs a{padding:8px 4px;min-height:44px;font-size:14px;flex:1 1 0;min-width:0;justify-content:center;flex-direction:column;gap:2px;border-radius:10px 10px 0 0}.tabs a svg{margin:0;width:18px;height:18px}
+ .subnav .wrap{padding-block:8px}.subnav a{font-size:13.5px;padding:6px 12px;min-height:36px}
  header #kmenu{position:fixed;inset:58px 10px auto 10px;min-width:0;max-height:calc(100vh - 76px);overflow:auto}
  main{padding-block:12px 40px}.panel{padding:14px;border-radius:12px;margin-bottom:12px}
  h2{font-size:18px}.finding{font-size:19px}.kpi .v{font-size:24px}.kpi{padding:10px 12px}
  .bars .b{grid-template-columns:minmax(5.5em,9em) minmax(0,1fr) 3.5em;font-size:14px}
 }
-.tabs{display:flex;gap:2px;overflow-x:auto;margin-top:16px;scrollbar-width:thin}
-.tabs a{flex:none;color:#d8ecf6;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:10px 10px 0 0;min-height:44px;display:flex;align-items:center}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:16px;scrollbar-width:none}.tabs::-webkit-scrollbar,.subnav .wrap::-webkit-scrollbar{display:none}
+.tabs a svg{flex:none;margin-inline-end:7px;opacity:.85}
+.subnav{background:var(--bg);border-bottom:1px solid var(--line);color:var(--ink)}
+.subnav .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:10px}
+.subnav a{flex:none;text-decoration:none;font-weight:800;font-size:14.5px;color:var(--navy);padding:7px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);min-height:38px;display:flex;align-items:center;transition:background .15s,color .15s,border-color .15s}
+.subnav a:hover{border-color:var(--teal)}
+.subnav a[aria-current=page]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.subnav .crumb{font-weight:800;color:var(--navy);display:flex;align-items:center;gap:8px;min-height:38px}
+.subnav .crumb a{border:0;background:none;padding:0 4px;min-height:0;color:var(--teal);font-weight:700}
+#app>*{animation:pgin .22s ease-out}
+@keyframes pgin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tabs a{flex:none;color:#d8ecf6;text-decoration:none;font-weight:800;padding:10px 18px;border-radius:12px 12px 0 0;min-height:46px;display:flex;align-items:center;transition:background .15s,color .15s}.tabs a:hover{background:rgba(255,255,255,.1);color:#fff}
 .tabs a[aria-current=page]{background:var(--bg);color:var(--navy)}
 .hside{display:flex;align-items:center;gap:10px}
 .menuwrap{position:relative}
@@ -102,6 +113,7 @@ a{color:var(--teal)}
     </div>
     <nav class="tabs" id="tabs" aria-label="أقسام المكتب"></nav>
   </div>
+  <nav class="subnav" id="subnav" aria-label="صفحات القسم" hidden><div class="wrap" id="subnavIn"></div></nav>
 </header>
 
 <style>
@@ -742,7 +754,7 @@ document.addEventListener('click',e=>{const t=e.target;
     if((a==='logout'||a==='switch')&&SB){SB.auth.signOut().finally(()=>{goLogin();if(a==='switch')msg('lmsg',UI.lang==='en'?'Sign in with the other user.':'سجّل الدخول بالمستخدم الآخر.');$('#lu')?.focus()})}}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#kmenu')&&!$('#kmenu').hidden){openMenu(false);$('#kebab').focus()}});
 const EN={'مكتب خدمات التمريض الافتراضي':'Virtual Nursing Services Office','بيانات تجريبية':'Sample data','بيانات مُدخلة':'Entered data','القائمة':'Menu',
-'لوحة المتابعة':'Dashboard','سلسلة الأثر':'Impact chain','ساعات العمل':'Working hours','التسرب من الجداول':'Leakage in schedules','البيانات الأساسية':'Master data','بلاغات السلامة':'Safety reports','الكفاءات والتراخيص':'Competencies & licenses','الزيارات والخطط':'Visits & plans','الموظفون الافتراضيون':'Virtual staff','إدخال البيانات':'Data entry','مركز الاستيراد':'Import center','الإدارة والصلاحيات':'Administration & permissions',
+'لوحة المتابعة':'Dashboard','سلسلة الأثر':'Impact chain','ساعات العمل':'Working hours','التسرب من الجداول':'Leakage in schedules','البيانات الأساسية':'Master data','بلاغات السلامة':'Safety reports','الكفاءات والتراخيص':'Competencies & licenses','الزيارات والخطط':'Visits & plans','الموظفون الافتراضيون':'Virtual staff','إدخال البيانات':'Data entry','مركز الاستيراد':'Import center','الإدارة والصلاحيات':'Administration & permissions','الرئيسية':'Home','التحليل':'Analysis','المتابعة':'Follow-up','البيانات':'Data','الإعدادات · الإدارة والصلاحيات':'Settings · Administration & permissions','الإعدادات · الحسابات':'Settings · Accounts','رجوع':'Back','صفحات القسم':'Section pages',
 'الإعدادات':'Settings','التباين في الألوان':'Color contrast','تلقائي':'Auto','فاتح':'Light','داكن':'Dark','تباين عالٍ':'High contrast','اللغة':'Language','تبديل المستخدم':'Switch user','تسجيل الخروج':'Sign out','مسجّل باسم':'Signed in as',
 'تسجيل الدخول':'Sign in','اسم المستخدم':'Username','كلمة المرور':'Password','دخول':'Sign in','إعداد المنصة لأول مرة':'First-time platform setup','رمز الإعداد':'Setup code','اسم المستخدم (إنجليزي)':'Username (English)','كلمة المرور (8 خانات على الأقل)':'Password (at least 8 characters)','إنشاء حساب المدير':'Create admin account',
 'ما يحتاج قرارًا الآن':'Needs a decision now','المؤشرات الأربعة عشر':'The fourteen indicators','ضمن الحد':'Within limit','يحتاج متابعة':'Needs follow-up','خطر':'Risk',
@@ -1069,15 +1081,28 @@ function vEntryInc(){
 }
 
 const VIEWS={dashboard:vDashboard,chain:vChain,hours:vHours,leak:vLeak,hr:vHR,safety:vSafety,comp:vComp,visits:vVisits,agents:vAgents,entry:vEntry,'entry-comp':vEntryComp,'entry-inc':vEntryInc,imports:vImports,admin:vAdmin};
+const NAVG=[['home','الرئيسية','M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z',['dashboard']],
+ ['analysis','التحليل','M4 20V10M10 20V4M16 20v-7M22 20H2',['chain','hours','leak','safety','comp']],
+ ['follow','المتابعة','M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9',['visits','agents']],
+ ['data','البيانات','M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zm0 0v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',['hr','entry','imports']]];
+const GLAST={};let PREVPG=null,LASTPG='dashboard';
+const tabHref=k=>k==='entry'&&!can('entry')?(can('entryComp')?'entry-comp':'entry-inc'):k;
 const cur=()=>{const h=location.hash.slice(1);return VIEWS[h]?h:'dashboard'};
 function render(){pending=false;let v=cur();const vis=isLogin()?[]:TABS.filter(([k])=>canTab(k));
   if(!(v==='admin'?canTab('admin'):can(TF[v]||v))&&!(v==='admin'&&ACC.mode==='supa'&&ACC.role)){const f=v.startsWith('entry')?['entry','entry-comp','entry-inc'].find(k=>can(TF[k])):null;v=f||(vis[0]?vis[0][0]:null)}
   const top=v&&v.startsWith('entry')?'entry':v;
-  $('#tabs').innerHTML=vis.map(([k,n])=>(k==='admin'&&!can('admin')&&(n='الحسابات'),`<a href="#${k==='entry'&&!can('entry')?(can('entryComp')?'entry-comp':'entry-inc'):k}" ${k===top?'aria-current="page"':''}>${n}</a>`)).join('');
-  const force=ACC.mode==='supa'&&ACC.myMem?.must_change;if(force)$('#tabs').innerHTML='';
+  const visK=new Set(vis.map(x=>x[0]).filter(k=>k!=='admin')),names=Object.fromEntries(TABS);
+  const groups=NAVG.map(([g,n,ic,pages])=>[g,n,ic,pages.filter(k=>visK.has(k))]).filter(x=>x[3].length);
+  const grp=groups.find(x=>x[3].includes(top));if(grp){GLAST[grp[0]]=top;LASTPG=top}
+  $('#tabs').innerHTML=groups.map(([g,n,ic,pages])=>{const go=GLAST[g]&&pages.includes(GLAST[g])?GLAST[g]:pages[0];return `<a href="#${tabHref(go)}" ${grp&&grp[0]===g?'aria-current="page"':''}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ic}"/></svg>${n}</a>`}).join('');
+  const sn=$('#subnav'),si=$('#subnavIn');
+  if(v==='admin'&&!isLogin()){sn.hidden=false;si.innerHTML=`<div class="crumb">${svg('set')}<span>الإعدادات${can('admin')?' · الإدارة والصلاحيات':canUsers()?' · الحسابات':''}</span><a href="#${tabHref(LASTPG)}">رجوع</a></div>`}
+  else if(grp&&grp[3].length>1){sn.hidden=false;si.innerHTML=grp[3].map(k=>`<a href="#${tabHref(k)}" ${k===top?'aria-current="page"':''}>${names[k]}</a>`).join('');const a=si.querySelector('[aria-current]');if(a)a.scrollIntoView({block:'nearest',inline:'nearest'})}
+  else{sn.hidden=true;si.innerHTML=''}
+  const force=ACC.mode==='supa'&&ACC.myMem?.must_change;if(force){$('#tabs').innerHTML='';sn.hidden=true}
   $('#app').innerHTML=ACC.mode==='login'?vLogin():force?vForcePw():v?VIEWS[v]():vNoAccess();fillNames().then(()=>tr($('#app')));tr($('#app'));
   $('#sub').textContent=`المؤشرات وسلسلة الأثر على الطاقم وسلامة المرضى · ${fmt(day(0))} إلى ${fmt(day(DAYS-1))}`;
-  const b=$('#badge');b.textContent=MODE==='real'?'بيانات مُدخلة':'بيانات تجريبية';b.className='badge'+(MODE==='real'?' real':'');const h1=document.querySelector('.top h1');h1.textContent='مكتب خدمات التمريض الافتراضي';tr(document.querySelector('header'));tr(document.querySelector('footer'));if(UI.lang==='en')$('#sub').textContent=`Indicators and impact chain on staff and patient safety · ${fmt(day(0))} – ${fmt(day(DAYS-1))}`;$('#kebab').setAttribute('aria-label',UI.lang==='en'?'Menu':'القائمة');
+  const b=$('#badge');b.textContent=MODE==='real'?'بيانات مُدخلة':'بيانات تجريبية';b.className='badge'+(MODE==='real'?' real':'');const h1=document.querySelector('.top h1');h1.textContent='مكتب خدمات التمريض الافتراضي';tr(document.querySelector('header'));if(PREVPG!==v){if(PREVPG!==null)window.scrollTo?.({top:0});PREVPG=v}tr(document.querySelector('footer'));if(UI.lang==='en')$('#sub').textContent=`Indicators and impact chain on staff and patient safety · ${fmt(day(0))} – ${fmt(day(DAYS-1))}`;$('#kebab').setAttribute('aria-label',UI.lang==='en'?'Menu':'القائمة');
   save()}
 function save(){window.claude?.hot?.snapshot?.(()=>({plan,hUnit,selUnit,E,brush,ccUnit,HRover}))}
 const curU=()=>E.units[E.cur];
