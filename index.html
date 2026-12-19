@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتب التمريض الافتراضي - المؤشرات وسلسلة الأثر</title>
+<meta name="claude:search" content="لوحة مؤشرات ومحلل لمكتب خدمات تمريض افتراضي. تستورد ملف القوى العاملة داخل المتصفح لكشف التسرب من العمل التمريضي، وفيها صفحة لإدخال جدول المناوبات الشهري والكفاءات والتراخيص وبلاغات السلامة، ثم تحلل ساعات العمل والإرهاق وتربطها بسلامة المرضى. عربية بألوان كحلي وفيروزي، وتشبه لوحة متابعة إدارية مع جدول مناوبات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+/* IDEA: the approved nursing report identity (navy band, teal rule, mint cells) turned into a working analysis desk. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f7f8,#0b1720);--card:light-dark(#fff,#112330);--ink:light-dark(#14222c,#e3edf1);--muted:light-dark(#56697a,#93a9b7);--navy:light-dark(#0b3d5c,#86c8ea);--teal:#0d9488;--mint:light-dark(#e3f5f0,#12383a);--line:light-dark(#d5e2e7,#23404f);--red:light-dark(#c0392b,#ff7d6d);--redbg:light-dark(#fdecea,#3a1c1a);--amber:light-dark(#a15c00,#f2b54b);--ambg:light-dark(#fff4e0,#3a2a10);--good:light-dark(#0b7a5a,#4fd1a5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Tajawal',system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(3.5vw,14px)}
+h2{color:var(--navy);font-size:20px;margin:0 0 10px;padding-right:10px;border-right:4px solid var(--teal);line-height:1.3}
+h3{color:var(--navy);font-size:16.5px;margin:16px 0 8px}
+.note{font-size:14px;color:var(--muted);margin:4px 0 10px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px clamp(14px,2.4vw,24px);margin-bottom:16px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{background:var(--navy);color:var(--card);text-align:right;padding:8px;font-weight:700;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+td.l{background:var(--mint);color:var(--navy);font-weight:700}
+.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font-size:12.5px;font-weight:800;padding:2px 9px;border-radius:99px;margin:1px 0 1px 4px;white-space:nowrap}
+.bad{background:var(--redbg);color:var(--red)}.warn{background:var(--ambg);color:var(--amber)}.ok{background:var(--mint);color:var(--good)}
+button,select,input,textarea{font:inherit;font-size:16px}
+select,input,textarea{width:100%;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px}
+label{font-weight:700;font-size:14px;color:var(--navy)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,td:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.btn{font-weight:800;border:0;border-radius:10px;padding:9px 16px;min-height:44px;cursor:pointer;background:var(--navy);color:var(--card)}
+.btn.g{background:transparent;color:var(--navy);border:1.5px solid var(--line)}
+.btn.t{background:var(--teal);color:#fff}
+.btn[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px}
+a{color:var(--teal)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted);font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:linear-gradient(135deg,#072a40,#0f5278);color:#fff;padding:20px 0 0}
+.top h1{margin:0;font-size:clamp(24px,3.6vw,36px);line-height:1.1;font-weight:800}
+.top .sub{margin:6px 0 0;opacity:.88;font-size:14.5px}
+.top .badge{font-size:13px;font-weight:800;padding:4px 11px;border-radius:99px;background:#ffd84a;color:#3d2c00}
+.top .badge.real{background:#5ee0c0;color:#06352b}
+.top .head{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-end}
+.tabs{display:flex;gap:2px;overflow-x:auto;margin-top:16px;scrollbar-width:thin}
+.tabs a{flex:none;color:#d8ecf6;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:10px 10px 0 0;min-height:44px;display:flex;align-items:center}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--navy)}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1>مكتب خدمات التمريض الافتراضي</h1>
+        <p class="sub" id="sub">المؤشرات وسلسلة الأثر على الطاقم وسلامة المرضى</p>
+      </div>
+      <span class="badge" id="badge">بيانات تجريبية</span>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="أقسام المكتب"></nav>
+  </div>
+</header>
+
+<style>
+main{padding-block:18px 50px}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:stretch}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.finding{font-size:clamp(21px,2.6vw,30px);line-height:1.3;font-weight:800;color:var(--navy);margin:0 0 10px}
+.alerts{list-style:none;margin:0;padding:0}
+.alerts li{padding:9px 12px;border-radius:10px;margin-bottom:8px;background:var(--bg);border-inline-start:4px solid var(--amber);font-size:15px}
+.alerts li.hi{border-inline-start-color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px}
+.kpi{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:inherit;display:block}
+.kpi .t{font-size:14px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between;gap:6px}
+.kpi .v{font-size:28px;font-weight:800;line-height:1.15;color:var(--navy);margin:2px 0}
+.kpi .c{font-size:13.5px;color:var(--muted);line-height:1.45}
+.kpi.bad{border-color:var(--red)}.kpi.bad .v{color:var(--red)}
+.kpi.warn{border-color:var(--amber)}.kpi.warn .v{color:var(--amber)}
+.kpi.ok{border-color:var(--teal)}
+.src{font-size:12.5px;color:var(--muted)}
+.chain{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:14px 0}
+@media(max-width:900px){.chain{grid-template-columns:minmax(0,1fr)}}
+.step{position:relative;padding:12px 14px 12px 22px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;margin:4px}
+.step .k{font-size:13px;color:var(--muted);font-weight:700}
+.step .v{font-size:clamp(18px,1.7vw,22px);font-weight:800;line-height:1.25}
+.step .d{font-size:13.5px;color:var(--muted);line-height:1.45}
+.step.bad{border-color:var(--red)}.step.bad .v{color:var(--red)}
+.step.warn{border-color:var(--amber)}.step.warn .v{color:var(--amber)}
+.step.ok .v{color:var(--good)}
+.step::after{content:"←";position:absolute;left:-4px;top:50%;transform:translate(-50%,-50%);color:var(--teal);font-weight:800;font-size:20px}
+.step:last-child::after{content:none}
+@media(max-width:900px){.step::after{content:"↓";left:50%;top:auto;bottom:-22px;transform:translateX(-50%)}}
+.bars .b{display:grid;grid-template-columns:minmax(6em,13em) minmax(0,1fr) 4.5em;gap:8px;align-items:center;margin:6px 0;font-size:14.5px}
+.bars .tr{display:block;background:var(--bg);border-radius:6px;height:16px;overflow:hidden}
+.bars .fl{display:block;height:100%;background:var(--teal);border-radius:6px}
+.bars .fl.bad{background:var(--red)}.bars .fl.warn{background:var(--amber)}.bars .fl.mu{background:var(--muted)}
+.strip{display:grid;gap:2px;margin:8px 0}
+.strip span{font-size:11px;text-align:center;border-radius:4px;padding:5px 0;font-weight:800;background:var(--bg);color:var(--muted)}
+.c-D,.c-M{background:#cdeefc!important;color:#064a6e!important}.c-E{background:#fde7c4!important;color:#6b4000!important}
+.c-N,.c-L{background:#1f3b63!important;color:#fff!important}.c-A{background:#f6c8c2!important;color:#7a1d12!important}
+.c-V{background:#d9f2e6!important;color:#0b5c40!important}.c-S{background:#efd6f5!important;color:#5d2470!important}
+.c-O{color:var(--muted)}
+tr.sel td{outline:2px solid var(--teal);outline-offset:-2px}
+tbody tr[data-id]{cursor:pointer}
+.cell{text-align:center;font-weight:800}
+.sub-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.sub-tabs a{padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);text-decoration:none;font-weight:800;color:var(--navy);min-height:40px;display:flex;align-items:center}
+.sub-tabs a[aria-current=page]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.sched{border-collapse:separate;border-spacing:2px;font-size:13px;width:auto}
+.sched th{padding:4px 2px;font-size:11.5px;text-align:center;min-width:30px;border-radius:4px}
+.sched th.wk{background:#1d5f86}
+.sched td{padding:0;border:0;text-align:center;min-width:30px;height:32px;border-radius:5px;background:var(--bg);cursor:pointer;font-weight:800;font-size:13px;user-select:none}
+.sched td.who{cursor:default;background:var(--mint);color:var(--navy);text-align:right;padding:0 8px;white-space:nowrap;position:sticky;right:0;z-index:1;font-size:12.5px}
+.sched td.tot{cursor:default;background:transparent;color:var(--muted);white-space:nowrap;padding:0 6px;font-size:12px}
+.sched tr.foot td{cursor:default;background:transparent;font-size:11.5px;height:24px}
+.sched tr.foot td.short{color:var(--red)}
+.pal{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.pal button{min-width:64px;min-height:44px;border-radius:10px;border:2px solid var(--line);font-weight:800;cursor:pointer;background:var(--bg);color:var(--ink);padding:4px 10px}
+.pal button[aria-pressed=true]{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 35%,transparent)}
+.drop{border:2px dashed var(--teal);border-radius:14px;padding:22px;text-align:center;background:var(--mint)}
+.drop input{max-width:420px;margin:10px auto 0;display:block;background:var(--card)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:6px 12px;min-height:40px;font-weight:700;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--navy);color:var(--card);border-color:var(--navy)}
+.msg{font-weight:800;color:var(--teal);min-height:1.4em}
+</style>
+<main class="wrap" id="app" aria-live="polite"><p class="note">جارٍ تحليل الجداول…</p></main>
+
+<style>footer{padding:22px 0 40px;color:var(--muted);font-size:14px}</style>
+<footer class="wrap"><p>التحليل هنا آلي بقواعد ثابتة، والقرار لمدير التمريض. ملف القوى العاملة والجداول تُقرأ وتُحفظ في جهازك فقط. نسخة تجريبية تطويرية قبل الانطلاق الرسمي.</p></footer>
+
+<script src="config.js"></script>
+<script src="supabase.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=x=>x==null||isNaN(x)?'—':Math.round(x*100)+'%';
+const f1=x=>(Math.round(x*10)/10).toLocaleString('ar-SA-u-nu-latn');
+const nf=x=>Number(x).toLocaleString('ar-SA-u-nu-latn');
+const nur=n=>n===1?'ممرض واحد':n===2?'ممرضان':n<=10?n+' ممرضين':nf(n)+' ممرضًا';
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let R=rng(20261219);
+const int=(a,b)=>a+Math.floor(R()*(b-a+1)), pick=a=>a[Math.floor(R()*a.length)];
+const now=new Date(), T0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+let DAYS=28, START=new Date(T0.getFullYear(),T0.getMonth(),T0.getDate()-28), MODE='sample';
+const day=i=>new Date(START.getFullYear(),START.getMonth(),START.getDate()+i);
+const fmt=d=>d.toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'short'});
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const WD=['ح','ن','ث','ر','خ','ج','س'];
+
+const DEMO=[
+ {id:'med',n:'الباطنة',beds:14,ratio:4,sys:12,staff:20},
+ {id:'sur',n:'الجراحة',beds:12,ratio:4,sys:12,staff:18},
+ {id:'ped',n:'الأطفال',beds:8,ratio:3,sys:12,staff:14},
+ {id:'icu',n:'العناية المركزة',beds:6,ratio:2,sys:12,staff:17},
+ {id:'er',n:'الطوارئ',beds:10,ratio:4,sys:9.5,staff:16}];
+let UNITS=DEMO.map(u=>({...u})), U={};
+const reU=()=>{U=Object.fromEntries(UNITS.map(u=>[u.id,u]))};
+const TIMES={12:{D:[7,12],N:[19,12]},9.5:{M:[7,9.5],E:[14,9.5],L:[22,9.5]},8:{M:[7,8],E:[15,8],L:[23,8]}};
+const sd=(u,c)=>{const t=TIMES[u.sys]?.[c];return t?{s:t[0],h:t[1],night:c==='N'||c==='L'?1:0}:null};
+const SLOTS=u=>u.sys===12?['D','N']:['M','E','L'];
+const SLOTN={D:'صباحي',N:'ليلي',M:'صباحي',E:'مسائي',L:'ليلي'};
+const CODE={D:'صباحي',N:'ليلي',M:'صباحي',E:'مسائي',L:'ليلي',O:'راحة',V:'إجازة',A:'تكليف غير سريري',S:'إجازة مرضية','':'غير مجدول'};
+const LET={D:'ص',N:'ل',M:'ص',E:'م',L:'ل',O:'ر',V:'إ',A:'ت',S:'مر','':''};
+const WORK=new Set(['D','N','M','E','L']);
+const exp7=()=>42*DAYS/7;
+
+/* ---------- sample data ---------- */
+let staff=[], occ={}, S={};
+const COMP=[['bls','الإنعاش الأساسي BLS',3,0],['acls','الإنعاش المتقدم ACLS',3,['icu','er','med']],['pals','إنعاش الأطفال PALS',3,['ped','er']],['vent','رعاية مرضى التنفس الصناعي',3,['icu']],['ham','الأدوية عالية الخطورة',3,0],['ipc','مكافحة العدوى',2,0],['tri','الفرز في الطوارئ',2,['er']],['fall','تقييم خطر السقوط',2,['med','sur','ped']],['wnd','العناية بالجروح',1,['sur','med']]].map(([id,n,w,u])=>({id,n,w,units:u}));
+const needs=(c,u)=>u.comps?u.comps.includes(c.id):(!c.units||c.units.includes(u.id));
+const TYPES=['خطأ دوائي','سقوط مريض','تأخر اكتشاف تدهور الحالة','عدوى مكتسبة','تأخر إعطاء علاج','قرحة فراش','أخرى'];
+function sample(){
+  MODE='sample';DAYS=28;START=new Date(T0.getFullYear(),T0.getMonth(),T0.getDate()-28);
+  UNITS=DEMO.map(u=>({...u}));reU();
+  R=rng(20261219); staff=[]; let k=0;
+  for(const u of UNITS)for(let j=0;j<u.staff;j++){k++;staff.push({id:'N-'+String(k).padStart(3,'0'),unit:u.id,team:'ABCD'[j%4],idx:j,title:'',ret:null,fit:null,codes:[]})}
+  for(const p of staff){const u=U[p.unit];for(let d=0;d<DAYS;d++)p.codes[d]=u.sys===12?'DDNNOOOO'[(d+'ABCD'.indexOf(p.team)*2)%8]:'MMEELOOO'[(d+p.idx)%8]}
+  const by=u=>staff.filter(p=>p.unit===u), med=by('med'),icu=by('icu'),sur=by('sur'),ped=by('ped'),er=by('er');
+  const toA=(p,f)=>p.codes=p.codes.map((c,d)=>WORK.has(c)&&f(d)?'A':c);
+  toA(med[1],()=>1);toA(med[6],()=>1);toA(med[11],d=>d>=14);toA(med[16],d=>d>=18);
+  toA(icu[2],()=>1);toA(icu[9],d=>d%2===0);toA(ped[4],d=>d%3!==0);
+  sur[5].codes=sur[5].codes.map(()=>'');
+  for(const p of [sur[0],sur[3],sur[8],sur[13],ped[7]])p.codes=p.codes.map((c,d)=>[0,1,2,3].includes(day(d).getDay())?'D':'O');
+  for(const p of [er[3],er[10]])p.codes=p.codes.map((c,d)=>c==='L'&&p.codes[d-1]==='E'?'M':c);
+  for(const p of [icu[5],med[3]])p.codes=p.codes.map((c,d)=>c==='O'&&p.codes[d-1]==='N'&&d%8<5?'D':c);
+  for(const p of [icu[12],med[8]])p.codes=p.codes.map(c=>c==='D'?'N':c);
+  er[7].codes=er[7].codes.map((c,d)=>c==='O'&&['L','E'].includes(er[7].codes[d-1])?'L':c);
+  for(const p of [icu[5],icu[12],med[3],med[8],er[3],er[10],er[7]])p.codes=p.codes.map((c,d)=>c==='O'&&d%7===3&&p.codes[d-1]!=='N'?(U[p.unit].sys===12?'D':'M'):c);
+  const lv=staff.filter(p=>p.codes.some(c=>WORK.has(c))&&!p.codes.includes('A')&&R()<.13);
+  for(const p of lv){const s=int(0,22);for(let d=s;d<s+5;d++)p.codes[d]='V'}
+  const tired=new Set([icu[5],icu[12],med[3],med[8],er[3],er[10],er[7]].map(p=>p.id));
+  for(const p of staff)p.codes=p.codes.map(c=>WORK.has(c)&&R()<(tired.has(p.id)?.1:.03)?'S':c);
+  for(const [p,dg,fit] of [[med[6],'ماجستير',0],[icu[9],'ماجستير',0],[med[2],'ماجستير',1],[sur[7],'دكتوراه',0],[ped[2],'ماجستير',1],[icu[0],'ماجستير',1],[er[5],'ماجستير',0]]){p.ret=dg;p.fit=!!fit}
+  R=rng(777); occ={};
+  for(const u of UNITS){occ[u.id]=[];for(let d=0;d<DAYS;d++)occ[u.id][d]=.75+R()*.25}
+  for(const p of staff){p.cs={};const u=U[p.unit];for(const c of COMP)if(needs(c,u)){const r=R()-(c.id==='vent'||c.id==='pals'?.08:0);p.cs[c.id]=r<.12?'missing':r<.24?'expired':'valid'}p.lic=int(-25,420)}
+  S.realInc=null;
+}
+
+/* ---------- analysis ---------- */
+function analyze(){
+  const EXPECT=exp7();
+  for(const p of staff){
+    const u=U[p.unit], sh=[];
+    p.codes.forEach((c,d)=>{const t=sd(u,c);if(t)sh.push({d,st:d*24+t.s,en:d*24+t.s+t.h,h:t.h,night:t.night})});
+    const A=p.codes.filter(c=>c==='A').length, V=p.codes.filter(c=>c==='V').length, sick=p.codes.filter(c=>c==='S').length, blank=p.codes.every(c=>!c);
+    let qr=0,minRest=99,run=0,maxRun=0,nr=0,maxN=0;
+    for(let i=1;i<sh.length;i++){const r=sh[i].st-sh[i-1].en;if(r<11)qr++;if(r<minRest)minRest=r}
+    p.codes.forEach(c=>{const t=sd(u,c);run=t||c==='A'?run+1:0;maxRun=Math.max(maxRun,run);nr=t?.night?nr+1:0;maxN=Math.max(maxN,nr)});
+    let maxWk=0;for(let w=0;w<=DAYS-7;w++){let h=0;for(let d=w;d<w+7;d++){const c=p.codes[d],t=sd(u,c);h+=t?t.h:c==='A'?8:0}maxWk=Math.max(maxWk,h)}
+    const clinH=sh.reduce((a,s)=>a+s.h,0), nights=sh.filter(s=>s.night).length;
+    const w1=sh.filter(s=>s.d<7).length, w4=sh.filter(s=>s.d>=DAYS-7).length;
+    const workDays=sh.length+A, nonClin=workDays?A/workDays:0;
+    let leak=null;
+    if(blank)leak='غير مجدول طوال الفترة';
+    else if(nonClin>=.5)leak='تكليف غير سريري معظم الوقت';
+    else if(w1>=2&&w4<=w1*.5&&p.codes.slice(Math.floor(DAYS/2)).includes('A'))leak='انسحاب تدريجي من المناوبات';
+    else if(nonClin>=.25)leak='تكليف غير سريري جزئي';
+    const fat=[];
+    if(maxWk>48)fat.push('أسبوع '+f1(maxWk)+' ساعة');
+    if(qr)fat.push(qr+' عودة سريعة');
+    if(maxN>=4)fat.push(maxN+' ليالٍ متتالية');
+    if(maxRun>=(u.sys===12?5:6))fat.push(maxRun+' أيام عمل متتالية');
+    const avgH=TIMES[u.sys][SLOTS(u)[0]][1];
+    p.a={sh,A,V,sick,blank,qr,minRest,maxRun,maxN,maxWk,clinH,nights,w1,w4,nonClin,leak,fat,fixedDay:sh.length>=8&&nights===0,lost:blank?EXPECT:Math.max(0,EXPECT-clinH-V*6-sick*avgH)};
+    p.risk=fat.length*2+(qr?1:0)+(maxWk>52?1:0);
+  }
+  S.slots=[];
+  for(const u of UNITS)for(let d=0;d<DAYS;d++){const pts=Math.round(u.beds*occ[u.id][d]);
+    for(const sl of SLOTS(u)){const on=staff.filter(p=>p.unit===u.id&&p.codes[d]===sl);const req=Math.max(1,Math.ceil(pts/u.ratio));
+      S.slots.push({u:u.id,d,sl,pts,on:on.length,ids:on.map(p=>p.id),req,ppn:on.length?pts/on.length:pts,meet:on.length>=req})}}
+  S.units=UNITS.map(u=>{const ss=S.slots.filter(s=>s.u===u.id), ps=staff.filter(p=>p.unit===u.id), cl=ps.filter(p=>p.a.sh.length);
+    const bySl=SLOTS(u).map(sl=>{const x=ss.filter(s=>s.sl===sl);return{sl,meet:x.filter(s=>s.meet).length/Math.max(1,x.length)}});
+    return{u,ps,roster:ps.length,eff:ps.reduce((a,p)=>a+p.a.clinH,0)/exp7(),leakFTE:ps.filter(p=>p.a.leak).reduce((a,p)=>a+p.a.lost,0)/exp7(),
+      meet:ss.filter(s=>s.meet).length/Math.max(1,ss.length),ppn:ss.reduce((a,s)=>a+s.ppn,0)/Math.max(1,ss.length),worst:bySl.slice().sort((a,b)=>a.meet-b.meet)[0],bySl,
+      fatN:cl.filter(p=>p.a.fat.length).length,fatShare:cl.filter(p=>p.a.fat.length).length/Math.max(1,cl.length),
+      avgWk:cl.reduce((a,p)=>a+p.a.clinH,0)/Math.max(1,cl.length)/(DAYS/7),qr:ps.reduce((a,p)=>a+p.a.qr,0),
+      sickRate:ps.reduce((a,p)=>a+p.a.sick,0)/Math.max(1,ps.reduce((a,p)=>a+p.a.sh.length+p.a.sick,0))}});
+  const tiredAt=(p,d)=>{if(!p)return{rest:null,n:0};const k=p.a.sh.findIndex(x=>x.d===d);const rest=k>0?p.a.sh[k].st-p.a.sh[k-1].en:null;let n=0;for(let e=d;e>=0&&sd(U[p.unit],p.codes[e])?.night;e--)n++;return{rest,n}};
+  S.inc=[];
+  if(S.realInc){for(const x of S.realInc){const d=Math.round((new Date(x.date+'T00:00').getTime()-START.getTime())/864e5);const s=S.slots.find(z=>z.u===x.unit&&z.d===d&&z.sl===x.slot);if(!s)continue;
+      const p=x.nid?staff.find(q=>q.id===x.nid&&q.unit===x.unit):null;const t=p?tiredAt(p,d):{rest:null,n:0};
+      S.inc.push({...s,type:x.type,nid:x.nid||'—',rest:t.rest,nthNight:t.n,shiftH:TIMES[U[s.u].sys][s.sl][1]})}}
+  else{R=rng(4242);
+    const cand=S.slots.filter(s=>s.on>0), wts=cand.map(s=>(s.ppn/U[s.u].ratio)**1.5), tot=wts.reduce((a,b)=>a+b,0);
+    for(let i=0;i<22;i++){let r=R()*tot,j=0;while((r-=wts[j])>0)j++;const s=cand[j];
+      const on=s.ids.map(id=>staff.find(x=>x.id===id)),nw=on.map(p=>{const t=tiredAt(p,s.d);return 1+(t.rest!=null&&t.rest<11?6:0)+(t.n>=3?4:0)});let q=R()*nw.reduce((a,b)=>a+b,0),m=0;while((q-=nw[m])>0)m++;
+      const p=on[m],t=tiredAt(p,s.d);S.inc.push({...s,type:pick(TYPES.slice(0,6)),nid:p.id,rest:t.rest,nthNight:t.n,shiftH:TIMES[U[s.u].sys][s.sl][1]})}}
+  S.inc.sort((a,b)=>b.d-a.d);
+  const ns=f=>S.slots.filter(f).reduce((a,s)=>a+s.on,0);
+  const inA=S.inc.filter(i=>i.meet).length, inB=S.inc.filter(i=>!i.meet).length;
+  S.incRate={ok:inA/Math.max(1,ns(s=>s.meet))*100,short:inB/Math.max(1,ns(s=>!s.meet))*100};
+  S.compStat=COMP.map(c=>{const per=UNITS.map(u=>{if(!needs(c,u))return null;const ps=staff.filter(p=>p.unit===u.id&&p.cs&&p.cs[c.id]&&!p.a.blank);return ps.length?{valid:ps.filter(p=>p.cs[c.id]==='valid').length/ps.length,gap:ps.filter(p=>p.cs[c.id]!=='valid').length}:null});
+    const gap=per.reduce((a,x)=>a+(x?x.gap:0),0);return{c,per,gap,score:gap*c.w}});
+  let req=0,val=0;for(const p of staff)for(const k in p.cs||{}){req++;if(p.cs[k]==='valid')val++}
+  S.compValid=req?val/req:null;
+  S.licKnown=staff.filter(p=>p.lic!=null).length;
+  S.lic=staff.filter(p=>p.lic!=null&&p.lic<=60).sort((a,b)=>a.lic-b.lic);
+}
+
+/* ---------- visits ---------- */
+const TPL=[['القوى العاملة','عجز في التغطية الليلية عن النسب المعتمدة','إعادة توزيع الطاقم وتفعيل قائمة احتياط','مدير التمريض'],
+['سلامة الأدوية','حفظ الأدوية عالية الخطورة دون فصل وتمييز','فصل الأدوية عالية الخطورة وتمييزها وتدريب الطاقم','مشرف الجودة'],
+['مكافحة العدوى','ضعف الالتزام بنظافة الأيدي في التدقيق','تدقيق أسبوعي ونشر النتائج للأقسام','ممارس مكافحة العدوى'],
+['التوثيق','نقص توثيق تقييم خطر السقوط عند الدخول','جعل التقييم إلزاميًا في نموذج الدخول مع مراجعة يومية','رؤساء الأقسام'],
+['التعليم المستمر','شهادات BLS منتهية لدى جزء من الطاقم','جدولة دورات BLS خلال 30 يومًا','مشرف التعليم'],
+['بيئة العمل','لا توجد غرفة استراحة لمناوبات الليل','تخصيص غرفة استراحة وتجهيزها','إدارة المنشأة'],
+['القوى العاملة','ممرضون مكلفون بأعمال غير تمريضية','إعادتهم للعمل السريري وفق خطة زمنية','مدير التمريض'],
+['سلامة المرضى','تأخر الإبلاغ عن الحوادث','تفعيل الإبلاغ الإلكتروني وتدريب الطاقم','مشرف الجودة']];
+const FAC=['منشأة أ','منشأة ب','منشأة ج','منشأة د','منشأة هـ','منشأة و'];
+let plan=[];
+function samplePlan(){R=rng(99);plan=[];let id=0;
+  for(const f of FAC)for(let i=0;i<3;i++){const t=pick(TPL),v=int(-70,-12),due=v+pick([30,45]),r=R();
+    plan.push({id:++id,f,dom:t[0],obs:t[1],act:t[2],own:t[3],pri:pick(['عالية','عالية','متوسطة','منخفضة']),v,due,closed:r<.45?due-int(0,10):r<.6?due+int(3,15):null})}}
+const isOver=x=>x.closed==null&&x.due<0;
+function planStat(list){const el=list.filter(x=>x.closed!=null||x.due<0);return el.length?el.filter(x=>x.closed!=null&&x.closed<=x.due).length/el.length:1}
+
+/* ---------- master data (HR file) ---------- */
+let HR=null, HRover={};
+const HRF={emp:['رقم الموظف'],title:['مسمى الوظيفة','المسمى الوظيفي'],rank:['المرتبة'],qual:['المؤهل.1','المؤهل'],spec:['تخصص الموظف الدقيق','التخصص'],status:['حالة الموظف'],nat:['الجنسية','جنسية الموظف'],gender:['الجنس'],off:['جهة الوظيفة','الجهة'],act:['جهة الموظف الفعلية','الجهة الفعلية'],actType:['نوع الجهة الفعلية للموظف'],actDept:['نوع القسم / الإدارة الفعلية للموظف'],hire:['تاريخ التعيين بالميلادي','تاريخ التعيين'],exp:['سنوات الخبرة'],age:['العمر','العمر.1'],bal:['رصيد الاجازات'],lastLeave:['تاريخ الاجازة'],cend:['تاريخ نهاية العقد'],mgr:['اسم المدير','اسم المدير.1']};
+const SENS=/هوي|سجل|اسم|ايميل|إيميل|بريد|جوال|هاتف|ميلاد|راتب|بدل|حسم|تأمين|تامين|مسير|ايبان|آيبان|حساب/;
+const nz=s=>String(s??'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ـ/g,'').replace(/\s+/g,' ').trim();
+const PRE=['شركه الصحه القابضه','تجمع الحدود الشماليه الصحي','الحدود الشماليه'];
+function splitAct(s){let parts=String(s??'').split(/\s+-\s*|\s*-\s+/).map(x=>x.trim()).filter(Boolean);while(parts.length&&PRE.includes(nz(parts[0])))parts.shift();
+  if(!parts.length)return{fac:'غير محدد',unit:''};
+  if(!/مستشف|مركز|مجمع/.test(nz(parts[0])))return{fac:'المقر الرئيسي للتجمع',unit:parts.join(' - ')};
+  return{fac:parts[0],unit:parts.slice(1).join(' - ')}}
+const CAT={clin:['سريري','ok'],nsvc:['خدمات التمريض - القسم غير محدد','warn'],sup:['دور تمريضي مساند','ok'],out:['خارج العمل التمريضي','bad'],study:['إيفاد أو ابتعاث','mu'],rev:['يحتاج مراجعة','warn']};
+const OUT=/التوعيه الدينيه|الموارد البشريه|شؤون الموظفين|التخطيط|الشؤون الاداريه|المالي|المستودع|المشتريات|العلاقات العامه|خدمه العملاء|تجربه المريض|السكرتاريه|الصيانه|الاتصال الاداري|الاعلام|تقنيه المعلومات|السجلات الطبيه|المعلوماتيه|الامن|الخدمات العامه|التشغيل|الاسكان|النقل|المراجعه الداخليه|الحوكمه|الالتزام|الاداره التنفيذيه|مكتب المدير|مساعد المدير للخدمات الطبيه المساعده/;
+const CLIN=/تمريض قسم|تمريض ال|عنايه|طوار|اسعاف|العيادات|حديث الولاده|حديثي الولاده|الكلى|غسيل|السكر|الولاده|العمليات|التنويم|الباطنه|الجراحه|اطفال|النساء|القلب|الحروق|الاورام|الافاقه|المناظير|الاشعه التداخليه|الرعايه المنزليه|التمريض السريري|التخدير|العزل|النفسيه|الادمان|المختبر|الاسنان/;
+const SUP=/الجوده|مكافحه العدوي|التدريب|التعليم|الاكاديميه|سلامه المرضي|التثقيف|التوعيه الصحيه|الاشراف التمريضي|المشرف/;
+const NSVC=/خدمات التمريض|اداره التمريض|الخدمات التمريضيه|التمريض$/;
+function classify(r){const key=r.actKey;if(HRover[key])return HRover[key];
+  const st=nz(r.status), un=nz(r.unit), fac=nz(r.actFac);
+  if(/ايفاد|مبتعث|ابتعاث/.test(st)||/الايفاد والابتعاث/.test(un))return'study';
+  if(un&&OUT.test(un))return'out';
+  if(un&&CLIN.test(un))return'clin';
+  if(un&&SUP.test(un))return'sup';
+  if(un&&NSVC.test(un))return'nsvc';
+  if(!un){if(/رعايه صحيه|مركز صحي/.test(fac))return'clin';if(/مستشف|مركز/.test(fac))return'nsvc'}
+  if(nz(r.actDept)==='اداري')return'out';
+  return'rev'}
+const HIGHQ=/ماجستير|دكتوراه|بورد|زماله|دبلوم عالي|بعد البكالوريوس/;
+const NURSPEC=/تمريض|قبال|عناي|طوار|ولاد|اطفال|حديث|كلى|اورام|تخدير|نساء|مكافحه عدوي|اخصائي|^0$|^$/;
+const facKey=s=>new Set(nz(s).replace(/مستشفي|مركز|العام|بمدينه|التخصصي|الطبي/g,' ').replace(/(^|\s)(ب|ال)/g,' ').split(' ').filter(w=>w.length>2));
+function sameFac(a,b){const A=facKey(a),B=facKey(b);if(!A.size||!B.size)return true;let i=0;for(const w of A)if(B.has(w))i++;return i/Math.min(A.size,B.size)>=.5}
+function toDate(v){if(v==null||v==='')return null;if(v instanceof Date)return isNaN(v)?null:v;if(typeof v==='number')return new Date(Math.round((v-25569)*864e5));const m=String(v).match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);return m?new Date(+m[1],m[2]-1,+m[3]):null}
+const daysTo=d=>d?Math.round((d.getTime()-T0.getTime())/864e5):null;
+function hash(s){let h=2166136261;for(const ch of String(s)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return'م-'+(h>>>0).toString(36).slice(0,5)}
+async function readWB(file){return /\.(csv|txt)$/i.test(file.name)?XLSX.read((await file.text()).replace(/^\uFEFF/,''),{type:'string',cellDates:true,raw:false}):XLSX.read(await file.arrayBuffer(),{cellDates:true})}
+function loadXLSX(){return window.XLSX?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='xlsx.full.min.js';s.onload=ok;s.onerror=()=>no(new Error('تعذر تحميل قارئ Excel'));document.head.appendChild(s)})}
+async function readHR(file){
+  if(!can('hrUpload',2))return;$('#hrmsg').textContent='جارٍ قراءة الملف…';
+  await loadXLSX();
+  const wb=await readWB(file);
+  let best=null;for(const n of wb.SheetNames){const a=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:null});if(!best||a.length>best.length)best=a}
+  let rows=best||[];const H=(rows[0]||[]).map(h=>String(h??'').trim());
+  const col={};for(const k in HRF){for(const name of HRF[k]){const i=H.indexOf(name);if(i>=0){col[k]=i;break}}}
+  if(col.emp==null||col.act==null){$('#hrmsg').textContent='لم أجد عمودي "رقم الموظف" و"جهة الموظف الفعلية". تأكد أن الصف الأول هو العناوين.';return}
+  const usedIdx=new Set(Object.values(col).filter(i=>i!==col.mgr));
+  const dropped=H.filter((h,i)=>h&&!usedIdx.has(i)), sens=dropped.filter(h=>SENS.test(h));
+  const g=(r,k)=>col[k]==null?null:r[col[k]];
+  const recs=[];
+  for(let i=1;i<rows.length;i++){const r=rows[i];if(!r||g(r,'emp')==null||g(r,'emp')==='')continue;
+    const a=splitAct(g(r,'act')),o=splitAct(g(r,'off'));
+    const rec={emp:String(g(r,'emp')).trim(),title:String(g(r,'title')??''),rank:String(g(r,'rank')??''),qual:String(g(r,'qual')??''),spec:String(g(r,'spec')??''),status:String(g(r,'status')??''),nat:String(g(r,'nat')??''),gender:String(g(r,'gender')??''),
+      offFac:o.fac,actFac:a.fac,unit:a.unit,actKey:nz(g(r,'act')),actType:String(g(r,'actType')??''),actDept:String(g(r,'actDept')??''),
+      exp:+g(r,'exp')||(toDate(g(r,'hire'))?Math.floor((T0-toDate(g(r,'hire')))/3.156e10):null),age:+g(r,'age')||null,bal:+g(r,'bal')||0,lastLeave:toDate(g(r,'lastLeave')),cend:toDate(g(r,'cend')),mgr:g(r,'mgr')?hash(g(r,'mgr')):''};
+    recs.push(rec)}
+  rows=null;best=null;
+  HR={all:recs,recs,file:file.name,used:Object.keys(col).length,dropped:dropped.length,sens};
+  applyScope();logAct('رفع ملف القوى العاملة',file.name+' · '+recs.length+' موظفًا');$('#hrmsg').textContent='';render();
+}
+function hrAnalyze(){if(!HR)return;const st={};
+  for(const r of HR.recs){r.cat=classify(r);r.away=r.cat!=='study'&&r.offFac&&r.actFac&&r.actFac!=='المقر الرئيسي للتجمع'&&!sameFac(r.offFac,r.actFac);
+    r.highq=HIGHQ.test(nz(r.qual)); r.nonNurSpec=!NURSPEC.test(nz(r.spec)); r.crit=/عنايه|طوار|اسعاف|حديث/.test(nz(r.unit));
+    r.cdays=daysTo(r.cend); r.leaveAgo=r.lastLeave?-daysTo(r.lastLeave):null}
+  const R2=HR.recs;
+  st.n=R2.length; st.byCat=Object.keys(CAT).map(k=>({k,n:R2.filter(r=>r.cat===k).length}));
+  const facs=[...new Set(R2.map(r=>r.actFac))];
+  st.fac=facs.map(f=>{const x=R2.filter(r=>r.actFac===f);const c=k=>x.filter(r=>r.cat===k).length;return{f,n:x.length,clin:c('clin')+c('nsvc'),sup:c('sup'),out:c('out'),study:c('study'),rev:c('rev'),outShare:c('out')/x.length,crit:x.filter(r=>r.crit).length,critNew:x.filter(r=>r.crit&&r.exp!=null&&r.exp<2).length}}).sort((a,b)=>b.out-a.out);
+  const units={};for(const r of R2){const k=r.actKey;(units[k]=units[k]||{k,fac:r.actFac,unit:r.unit||'(بدون قسم)',n:0,auto:null,cat:r.cat});units[k].n++}
+  for(const k in units){const o=HRover[k];delete HRover[k];units[k].auto=classify(HR.recs.find(r=>r.actKey===k));if(o)HRover[k]=o;units[k].cat=HRover[k]||units[k].auto}
+  st.units=Object.values(units).sort((a,b)=>b.n-a.n);
+  st.outUnits=st.units.filter(u=>u.cat==='out').slice(0,25);
+  st.away=R2.filter(r=>r.away);
+  st.highq=R2.filter(r=>r.highq);st.highqMis=st.highq.filter(r=>r.cat==='out'||r.cat==='rev');
+  st.nonNur=R2.filter(r=>r.nonNurSpec);
+  st.contract=R2.filter(r=>r.cdays!=null&&r.cdays>=0&&r.cdays<=90).sort((a,b)=>a.cdays-b.cdays);
+  st.older=R2.filter(r=>r.age>=58);
+  st.leave=R2.filter(r=>r.bal>=30&&(r.leaveAgo==null||r.leaveAgo>365)&&r.cat!=='study');
+  HR.st=st}
+
+/* ---------- data entry (schedules, competencies, incidents) ---------- */
+let E={units:{},comp:{},inc:[],cur:null};
+const LS='vno-entry-v1';
+function persist(){try{localStorage.setItem(LS,JSON.stringify(E))}catch(e){}save()}
+function newUnit(o={}){const m=new Date(T0.getFullYear(),T0.getMonth()+1,1);const key='u'+Date.now().toString(36);
+  return{key,fac:o.fac||'',unit:o.unit||'',month:o.month||(m.getFullYear()+'-'+String(m.getMonth()+1).padStart(2,'0')),sys:12,beds:10,ratio:4,occ:85,comps:['bls','ham','ipc'],staff:o.staff||[],codes:{}}}
+const mdays=m=>{const [y,mo]=m.split('-').map(Number);return new Date(y,mo,0).getDate()};
+const mstart=m=>{const [y,mo]=m.split('-').map(Number);return new Date(y,mo-1,1)};
+let brush='D';
+
+function applyEntry(){
+  const list=Object.values(E.units).filter(u=>u.staff.length&&Object.values(u.codes).some(a=>a.some(Boolean)));
+  if(!list.length)return'لا توجد جداول فيها مناوبات بعد.';
+  const month=E.units[E.cur]?.month&&list.some(u=>u.month===E.units[E.cur].month)?E.units[E.cur].month:list[0].month;
+  const use=list.filter(u=>u.month===month);
+  MODE='real';DAYS=mdays(month);START=mstart(month);
+  UNITS=use.map(u=>({id:u.key,n:String(u.unit||'قسم').split(' - ').pop()+(use.filter(z=>z.fac!==use[0].fac).length&&u.fac?' · '+u.fac:''),beds:+u.beds||1,ratio:+u.ratio||1,sys:+u.sys,comps:u.comps,occ:+u.occ||85}));reU();
+  occ={};for(const u of UNITS){occ[u.id]=Array(DAYS).fill(u.occ/100)}
+  staff=[];for(const u of use)for(const s of u.staff){const c=(u.codes[s.id]||[]).slice(0,DAYS);while(c.length<DAYS)c.push('');
+    const hr=HR?.recs.find(r=>r.emp===s.id);const cm=E.comp[s.id]||{};
+    const cs={};for(const k of u.comps)if(cm[k])cs[k]=cm[k];
+    staff.push({id:s.id,unit:u.key,title:s.title||'',codes:c,ret:hr&&hr.highq?hr.qual:null,fit:hr?(hr.cat==='clin'&&!hr.nonNurSpec):null,cs,lic:cm.lic?daysTo(toDate(cm.lic)):null})}
+  S.realInc=E.inc.filter(x=>UNITS.some(u=>u.id===x.unit));
+  analyze();
+  return use.length<list.length?`حُللت جداول شهر ${month} فقط (${use.length}). الجداول من أشهر أخرى تُحلل عند اختيار أحدها.`:''}
+
+/* ---------- access, roles and permissions ---------- */
+const FEATS=[['dashboard','لوحة المتابعة'],['chain','سلسلة الأثر'],['hours','ساعات العمل'],['leak','التسرب من الجداول'],['hr','البيانات الأساسية: عرض التحليل'],['hrUpload','البيانات الأساسية: رفع الملف'],['hrRules','قواعد تصنيف الجهات'],['safety','بلاغات السلامة'],['comp','الكفاءات والتراخيص'],['visits','الزيارات والخطط التحسينية'],['agents','الموظفون الافتراضيون'],['entry','إدخال جداول المناوبات'],['entryComp','إدخال الكفاءات والتراخيص'],['entryInc','إدخال بلاغات السلامة'],['imports','مركز الاستيراد'],['library','مكتبة الملفات الداعمة'],['export','تصدير البيانات'],['admin','الإدارة والصلاحيات']];
+const LV=['لا يظهر','عرض','عرض وتعديل'];
+const allP=v=>Object.fromEntries(FEATS.map(f=>[f[0],v]));
+const DEF_ROLES={
+ reg_dir:{name:'مدير الإدارة الإقليمية',scope:'region',perms:allP(2)},
+ reg_team:{name:'فريق الإدارة الإقليمية',scope:'region',perms:{...allP(2),admin:0}},
+ fac_dir:{name:'مدير التمريض في المنشأة',scope:'facility',perms:{...allP(1),hrUpload:0,hrRules:0,visits:2,entry:2,entryComp:2,entryInc:2,imports:2,library:2,admin:0}},
+ fac_sup:{name:'مشرف تمريض أو رئيس قسم',scope:'facility',perms:{...allP(0),dashboard:1,chain:1,hours:1,safety:1,comp:1,visits:1,entry:2,entryComp:2,entryInc:2,imports:1,library:1}},
+ viewer:{name:'مُطّلع',scope:'region',perms:{...allP(0),dashboard:1,chain:1,hours:1,safety:1,comp:1,visits:1,agents:1}}};
+const clone=o=>JSON.parse(JSON.stringify(o));
+let ACC={mode:'local',me:null,admin:true,role:'reg_dir',facs:null,roles:clone(DEF_ROLES),members:[],audit:[],library:[],myLib:[],myAudit:[],note:'',loading:false};
+let USER=null,DB=null,ASSETS=null,Q=Promise.resolve();
+const queue=f=>(Q=Q.then(f).catch(e=>{console.warn(e);throw e}));
+const lvl=f=>ACC.admin?2:(ACC.role&&ACC.roles[ACC.role]?.perms?.[f])||0;
+const can=(f,l=1)=>lvl(f)>=l;
+function scopeMatch(a,b){const A=facKey(a),B=facKey(b);if(!A.size||!B.size)return nz(a)===nz(b);let i=0;for(const w of A)if(B.has(w))i++;return i/Math.min(A.size,B.size)>=.5}
+const inScope=fac=>!ACC.facs||ACC.facs.some(x=>scopeMatch(x,fac));
+const TF={dashboard:'dashboard',chain:'chain',hours:'hours',leak:'leak',hr:'hr',safety:'safety',comp:'comp',visits:'visits',agents:'agents',entry:'entry','entry-comp':'entryComp','entry-inc':'entryInc',imports:'imports',admin:'admin'};
+const canTab=k=>k==='entry'?(can('entry')||can('entryComp')||can('entryInc')):can(TF[k]);
+function logAct(act,detail){if(ACC.mode==='supa'){SB.from('audit').insert({act,detail:String(detail??'').slice(0,200)}).then(()=>{});return}if(!DB||!ACC.me||!ACC.myAuditReady)return;ACC.myAudit=[{at:Date.now(),act,detail:String(detail??'').slice(0,200)},...ACC.myAudit].slice(0,200);const e=ACC.myAudit;queue(()=>DB.doc('audit/'+ACC.me).set({entries:e})).catch(()=>{})}
+function applyScope(){if(!HR)return;HR.recs=HR.all.filter(r=>inScope(r.actFac)||inScope(r.offFac));hrAnalyze()}
+let pending=false;const isLogin=()=>ACC.mode==='login';
+function safeRender(){const a=document.activeElement;if(a&&a.closest&&a.closest('#app')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){pending=true;return}render()}
+document.addEventListener('focusout',()=>{if(pending){pending=false;setTimeout(()=>{const a=document.activeElement;if(!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))render();else pending=true},0)}});
+function refreshAcc(){
+  if(ACC.admin){ACC.role='reg_dir';ACC.facs=null}
+  else{const m=ACC.myMem;ACC.role=m&&m.active!==false&&ACC.roles[m.role]?m.role:null;ACC.facs=ACC.role&&ACC.roles[ACC.role].scope==='facility'?(Array.isArray(m.facs)?m.facs:[]):null}
+  applyScope();safeRender()}
+async function initAccess(){
+  if(await initSupa())return;
+  const use=window.claude?.use;if(!use)return;
+  let u,d,a;try{[u,d,a]=await Promise.all([use('user'),use('db'),use('assets')])}catch(e){return}
+  USER=u;DB=d;ASSETS=a;
+  if(!u||!d){ACC.note='الصلاحيات المشتركة غير متاحة في هذا العرض، فالصفحة تعمل محليًا.';safeRender();return}
+  const me=await u.id(), ed=await u.canEdit();
+  ACC.mode='shared';ACC.me=me;ACC.admin=!!ed;ACC.loading=!ed&&!!me;refreshAcc();
+  const t=setTimeout(()=>{if(ACC.loading){ACC.note='تعذر الوصول لإعدادات الصلاحيات حتى الآن.';safeRender()}},10000);
+  d.doc('config/access').onSnapshot(s=>{const r=s.exists?s.data().roles:null;if(r&&typeof r==='object')ACC.roles=clone(r);refreshAcc()},()=>{});
+  if(me)d.doc('members/'+me).onSnapshot(s=>{ACC.myMem=s.exists?s.data():null;if(!s.metadata.fromCache){ACC.loading=false;clearTimeout(t)}refreshAcc()},()=>{ACC.loading=false;refreshAcc()});
+  if(ed){d.collection('members').onSnapshot(s=>{ACC.members=s.docs.map(x=>({id:x.id,...x.data()}));if(cur()==='admin')safeRender()},()=>{});
+    d.collection('audit').onSnapshot(s=>{ACC.audit=s.docs.flatMap(x=>(x.data().entries||[]).map(e=>({...e,uid:x.id}))).sort((a,b)=>b.at-a.at).slice(0,80);if(cur()==='admin')safeRender()},()=>{})}
+  if(me)d.doc('audit/'+me).onSnapshot(s=>{if(!ACC.myAuditReady)ACC.myAudit=s.exists?(s.data().entries||[]).slice():[];if(!s.metadata.fromCache)ACC.myAuditReady=true},()=>{});
+  d.collection('library').onSnapshot(s=>{ACC.library=s.docs.flatMap(x=>(x.data().items||[]).map(it=>({...it,uid:x.id})));if(!s.metadata.fromCache||!ACC.libReady){ACC.myLib=(s.docs.find(x=>x.id===me)?.data().items||[]).map(x=>({...x}))}if(!s.metadata.fromCache)ACC.libReady=true;if(cur()==='imports')safeRender()},()=>{});
+}
+async function fillNames(){if(ACC.mode==='supa'){for(const e of document.querySelectorAll('[data-uname]'))e.textContent=ACC.unames?.[e.dataset.uname]||'مستخدم';return}if(!USER)return;const els=[...document.querySelectorAll('[data-uname]')];if(!els.length)return;const ids=[...new Set(els.map(e=>e.dataset.uname))];const ps=await USER.profiles(ids);for(const e of els)e.textContent=ps[e.dataset.uname]?.name||'مستخدم'}
+
+function vNoAccess(){return `<div class="panel"><h2>لا توجد صلاحية بعد</h2><p class="finding">${ACC.loading?'جارٍ التحقق من صلاحياتك…':'لم تُمنح صلاحية على المنصة بعد.'}</p><p class="note">اطلب من مدير الإدارة الإقليمية إضافتك من صفحة الإدارة والصلاحيات وتحديد دورك ومنشأتك.</p>${ACC.note?`<p class="note">${esc(ACC.note)}</p>`:''}${ACC.mode==='supa'?'<button class="btn g" id="logout">تسجيل الخروج</button>':''}</div>`}
+
+let uHits=[];
+function vAdmin(){
+  const ed=isMgr(), roles=ACC.roles, rk=Object.keys(roles);
+  const me=ACC.mode==='supa'?`<p>أنت: <b dir="ltr">${esc(ACC.myMem?.username||'')}</b> · الدور: <b>${esc(roles[ACC.role]?.name||'بلا دور')}</b>${ACC.facs?` · النطاق: ${ACC.facs.map(esc).join('، ')||'لم تُحدد منشأة'}`:' · النطاق: كل المنشآت'}</p>`:ACC.mode==='shared'?`<p>أنت: <b data-uname="${esc(ACC.me||'')}">…</b> · الدور: <b>${ACC.admin?'مالك أو محرر المنصة (كل الصلاحيات)':esc(roles[ACC.role]?.name||'بلا دور')}</b>${ACC.facs?` · النطاق: ${ACC.facs.map(esc).join('، ')||'لم تُحدد منشأة'}`:' · النطاق: كل المنشآت'}</p>`:`<p class="finding">وضع محلي</p><p class="note">الصفحة مفتوحة خارج Claude أو لم تصلها الصلاحيات المشتركة، فكل الأقسام ظاهرة ولا يُحفظ شيء من الصلاحيات أو المكتبة. ${esc(ACC.note)}</p>`;
+  return `<div class="panel"><h2>الإدارة والصلاحيات</h2>${me}</div>
+  ${ACC.mode==='supa'?myPwPanel()+(ed?membersSupa():''):''}${ACC.mode==='shared'&&ACC.admin?`<div class="panel"><h2>الأعضاء وأدوارهم</h2>
+   <p class="note">ابحث عن الشخص بالاسم وأضفه بدور. أدوار المنشآت تحتاج تحديد المنشأة أو المنشآت التي يراها العضو، مفصولة بفاصلة.</p>
+   <div class="grid"><label>بحث بالاسم<input id="usearch" autocomplete="off" placeholder="اكتب اسم الزميل"></label><label>الدور عند الإضافة<select id="newRole">${rk.map(k=>`<option value="${esc(k)}">${esc(roles[k].name)}</option>`).join('')}</select></label></div>
+   <div class="chips" id="ures" style="margin-top:8px"></div>
+   <div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>العضو</th><th>الدور</th><th>المنشآت</th><th>الحالة</th><th></th></tr></thead><tbody>
+   ${ACC.members.length?ACC.members.map(m=>`<tr><td data-uname="${esc(m.id)}">…</td><td><select data-mrole="${esc(m.id)}" aria-label="الدور">${rk.map(k=>`<option value="${esc(k)}" ${k===m.role?'selected':''}>${esc(roles[k].name)}</option>`).join('')}${roles[m.role]?'':'<option selected>دور محذوف</option>'}</select></td>
+    <td>${roles[m.role]?.scope==='facility'?`<input data-mfacs="${esc(m.id)}" value="${esc((m.facs||[]).join('، '))}" list="facl2" aria-label="المنشآت" placeholder="مثلًا: مستشفى رفحاء العام">`:'<span class="src">كل المنشآت</span>'}</td>
+    <td><button class="btn g" data-mact="${esc(m.id)}" style="min-height:36px;padding:4px 10px">${m.active===false?'موقوف: تفعيل':'فعّال: إيقاف'}</button></td><td><button class="btn g" data-mdel="${esc(m.id)}" style="min-height:36px;padding:4px 10px">حذف</button></td></tr>`).join(''):'<tr><td colspan="5" class="note">لا أعضاء بعد.</td></tr>'}</tbody></table></div>
+   <datalist id="facl2">${[...new Set([...(HR?HR.all.map(r=>r.actFac):[]),...Object.values(E.units).map(u=>u.fac).filter(Boolean)])].map(f=>`<option value="${esc(f)}">`).join('')}</datalist></div>`:''}
+  <div class="panel"><h2>مصفوفة الصلاحيات</h2>
+   <p class="note">لكل دور ولكل قسم من المنصة: لا يظهر، أو عرض، أو عرض وتعديل. أدوار "المنشأة" ترى بيانات منشآتها فقط.</p>
+   <div class="scroll"><table><thead><tr><th>القسم أو الإضافة</th>${rk.map(k=>`<th>${esc(roles[k].name)}<br><span style="font-weight:400;font-size:12px">${roles[k].scope==='facility'?'نطاق المنشأة':'نطاق الإقليم'}</span>${ed&&!DEF_ROLES[k]?` <button class="btn g" data-rdel="${esc(k)}" style="min-height:28px;padding:0 8px;font-size:12px;color:var(--card);border-color:var(--card)">حذف</button>`:''}</th>`).join('')}</tr></thead><tbody>
+   ${FEATS.map(([f,n])=>`<tr><td class="l">${esc(n)}</td>${rk.map(k=>{const v=roles[k].perms?.[f]||0;return `<td>${ed?`<select data-perm="${esc(k)}|${f}" aria-label="${esc(n)} - ${esc(roles[k].name)}" style="min-height:38px;padding:4px 6px;font-size:14px">${LV.map((l,i)=>`<option value="${i}" ${i===v?'selected':''}>${l}</option>`).join('')}</select>`:`<span class="pill ${v===2?'ok':v===1?'warn':'bad'}">${LV[v]}</span>`}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>
+   ${ed?`<div class="grid" style="margin-top:12px"><label>دور جديد<input id="rname" placeholder="مثلًا: مشرف الجودة في المنشأة"></label><label>النطاق<select id="rscope"><option value="facility">منشأة</option><option value="region">إقليم</option></select></label></div>
+   <div class="row" style="margin-top:10px"><button class="btn g" id="radd">إضافة الدور</button><button class="btn t" id="rsave">حفظ المصفوفة</button><button class="btn g" id="rreset">استرجاع الإعدادات الأصلية</button></div>`:''}
+   <p class="msg" id="admmsg"></p></div>
+  ${ACC.mode==='supa'?`<div class="panel"><h2>كيف تعمل الصلاحيات هنا</h2><ul>
+   <li><b>الدخول:</b> باسم مستخدم وكلمة مرور. الحسابات ينشئها مدير المنصة فقط، ولا يوجد تسجيل ذاتي.</li>
+   <li><b>الحماية من الخادم:</b> الأعضاء والمصفوفة والمكتبة والسجل محمية بقواعد في قاعدة البيانات، فكل مستخدم لا يصل إلا لما يسمح به دوره ومنشأته، حتى لو تجاوز واجهة الموقع.</li>
+   <li><b>البيانات الأساسية والجداول:</b> تُقرأ وتُحفظ في جهاز المستخدم فقط، ولا تُرفع للخادم في هذه المرحلة التجريبية.</li>
+   <li><b>المكتبة:</b> لا تُرفع فيها ملفات فيها أسماء موظفين أو أرقام هوية أو بيانات مرضى.</li></ul></div>`:''}${ACC.mode==='supa'?'':`<div class="panel"><h2>كيف تعمل الصلاحيات هنا</h2><ul>
+   <li><b>من يفتح المنصة:</b> يحدده مشاركة الصفحة من زر المشاركة. "مشاهد" يقرأ فقط، و"مساهم" يقدر يرفع ملفات للمكتبة، و"محرر" يدير الأعضاء والمصفوفة.</li>
+   <li><b>ما يراه كل عضو:</b> يحدده دوره هنا. من فتح المنصة بلا دور لا يرى إلا رسالة طلب الصلاحية.</li>
+   <li><b>الحماية الفعلية:</b> الأعضاء والمصفوفة والمكتبة والسجل محمية في قاعدة البيانات، فلا يعدّلها إلا المحررون. أما إخفاء الأقسام حسب الدور فيتم في واجهة المنصة، والبيانات الأساسية والجداول تبقى في جهاز كل مستخدم.</li>
+   <li><b>منسوبو المنشآت:</b> يحتاجون حسابات Claude ضمن منظمتك ليستخدموا الأدوار والرفع. المدعوون من خارج المنظمة يقرؤون فقط، ولا يرفعون إلا الصور.</li>
+   <li><b>عند التعميم:</b> هذه المصفوفة نفسها تُنقل إلى البوابة الموحدة على خوادم التجمع، فتُطبق الصلاحيات من الخادم.</li></ul></div>`}
+  ${isMgr()?`<div class="panel"><h2>سجل التغييرات</h2>${ACC.audit.length?`<div class="scroll"><table class="stack"><thead><tr><th>الوقت</th><th>المستخدم</th><th>الإجراء</th><th>التفاصيل</th></tr></thead><tbody>${ACC.audit.map(a=>`<tr><td class="n">${new Date(a.at).toLocaleString('ar-SA-u-ca-gregory-nu-latn',{dateStyle:'short',timeStyle:'short'})}</td><td data-uname="${esc(a.uid)}">…</td><td>${esc(a.act)}</td><td>${esc(a.detail)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">لا تغييرات مسجلة بعد.</p>'}</div>`:''}`;
+}
+async function saveMatrix(){if(ACC.mode==='supa'){const {error}=await SB.from('app_config').update({roles:ACC.roles,updated_at:new Date().toISOString(),updated_by:ACC.me}).eq('id',1);if(error)throw error;logAct('تعديل مصفوفة الصلاحيات',Object.values(ACC.roles).map(r=>r.name).join('، '));refreshSupa();return}if(!DB||!ACC.admin)return;await queue(()=>DB.doc('config/access').set({roles:ACC.roles,at:Date.now(),by:ACC.me}));logAct('تعديل مصفوفة الصلاحيات',Object.values(ACC.roles).map(r=>r.name).join('، '))}
+async function setMember(id,data,act){if(ACC.mode==='supa'){const {error}=await SB.from('members').update(data).eq('user_id',id);if(error)throw error;logAct(act,(ACC.unames[id]||'')+(data.role?' · '+(ACC.roles[data.role]?.name||''):'')+(data.facs?' · '+data.facs.join('، '):''));await reloadSupaLists();safeRender();return}if(!DB||!ACC.admin)return;const m=ACC.members.find(x=>x.id===id)||{};const nd={role:m.role||'viewer',facs:m.facs||[],active:m.active!==false,...data,by:ACC.me,at:Date.now()};await queue(()=>DB.doc('members/'+id).set(nd));logAct(act,(ACC.roles[nd.role]?.name||'')+(nd.facs.length?' · '+nd.facs.join('، '):''))}
+
+/* ---------- import center ---------- */
+async function readTable(file){await loadXLSX();const wb=await readWB(file);let best=[];for(const n of wb.SheetNames){const a=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:null});if(a.length>best.length)best=a}return best.filter(r=>r&&r.some(v=>v!=null&&v!==''))}
+function codeOf(v,sys){if(v==null||v==='')return'';const s=nz(String(v)).toLowerCase(),t=+sys===12;
+  if(/^(ص|صباح|صباحي|صباحيه|d|m|morning|day)$/.test(s))return t?'D':'M';
+  if(/^(م|مساء|مسائي|مسائيه|e|evening)$/.test(s))return t?null:'E';
+  if(/^(ل|ليل|ليلي|ليليه|n|l|night)$/.test(s))return t?'N':'L';
+  if(/^(ر|راحه|اوف|off|o)$/.test(s))return'O';
+  if(/^(ا|اجازه|اجازه اعتياديه|v|leave)$/.test(s))return'V';
+  if(/^(ت|تكليف|تكليف غير سريري|اداري|a)$/.test(s))return'A';
+  if(/^(مر|مرضي|مرضيه|اجازه مرضيه|sick|s)$/.test(s))return'S';
+  return null}
+const hIdx=(H,re)=>H.findIndex(h=>re.test(nz(h)));
+const TPLS={sched:'رقم الموظف,المسمى,'+Array.from({length:31},(_,i)=>i+1).join(','),comp:'رقم الموظف,'+COMP.map(c=>c.n).join(',')+',انتهاء الترخيص',inc:'التاريخ,القسم,المناوبة,النوع,رقم الموظف',visits:'المنشأة,المجال,الملاحظة,الأولوية,الإجراء,المسؤول,المهلة'};
+const COMPRE={bls:/bls|الانعاش الاساسي/,acls:/acls|المتقدم/,pals:/pals|انعاش الاطفال/,vent:/التنفس/,ham:/عاليه الخطوره/,ipc:/مكافحه العدوي/,tri:/الفرز/,fall:/السقوط/,wnd:/الجروح/};
+const compVal=v=>{const s=nz(String(v??'')).toLowerCase();if(!s)return null;if(/^(سار|ساري|ساريه|نعم|yes|valid|✓|1)$/.test(s))return'valid';if(/منته|expired/.test(s))return'expired';if(/^(لا|لا توجد|غير موجود|غير موجوده|missing|no|0)$/.test(s))return'missing';return undefined};
+async function importSched(file){
+  const sel=$('#isU').value;let u;
+  if(sel==='new'){const m=$('#isM').value;if(!/^\d{4}-\d{2}$/.test(m))return'اختر الشهر.';u=newUnit({month:m,unit:$('#isN').value.trim(),fac:$('#isF').value.trim()});if(!u.unit)return'اكتب اسم القسم.';u.sys=+$('#isS').value}else u=E.units[sel];
+  if(!u)return'اختر القسم.';
+  const rows=await readTable(file);if(!rows.length)return'الملف فارغ.';
+  const n=mdays(u.month);let H=rows[0].map(h=>String(h??'').trim()),start=1;
+  const idI=hIdx(H,/رقم/);if(idI<0){H=[];start=0}
+  const dayCols=H.length?H.map((h,i)=>/^\d{1,2}$/.test(h)&&+h>=1&&+h<=31?[+h-1,i]:null).filter(Boolean):null;
+  const tI=H.length?hIdx(H,/مسمي|المسمي/):-1, skip=new Set(H.map((h,i)=>/اسم|هويه|سجل|جوال|ايميل/.test(nz(h))?i:-1).filter(i=>i>=0));
+  let ok=0,bad=0,unk=new Set();
+  for(const r of rows.slice(start)){const id=String(r[idI<0?0:idI]??'').trim().slice(0,20);if(!id)continue;
+    const c=Array(n).fill('');
+    const cols=dayCols&&dayCols.length?dayCols:r.map((v,i)=>i).filter(i=>i!==(idI<0?0:idI)&&i!==tI&&!skip.has(i)).map((i,k)=>[k,i]);
+    let fail=false;for(const [d,i] of cols){if(d>=n)continue;const x=codeOf(r[i],u.sys);if(x===null){fail=true;unk.add(String(r[i]).slice(0,12))}else c[d]=x}
+    if(fail){bad++;continue}
+    if(!u.staff.some(s=>s.id===id))u.staff.push({id,title:tI>=0?String(r[tI]??'').slice(0,60):''});u.codes[id]=c;ok++}
+  if(!ok)return`لم يُقرأ أي صف.${unk.size?' قيم غير معروفة: '+[...unk].slice(0,6).join('، '):''}`;
+  E.units[u.key]=u;E.cur=u.key;persist();logAct('استيراد جدول مناوبات',`${u.unit} · ${u.month} · ${ok} موظفًا`);
+  return`قُرئ جدول ${ok} موظفًا في ${u.unit||'القسم'} لشهر ${u.month}.${bad?` وتُرك ${bad} صفًا فيه قيم غير معروفة (${[...unk].slice(0,6).join('، ')}).`:''}${skip.size?' حُذفت أعمدة الأسماء والهوية.':''}`}
+async function importComp(file){const rows=await readTable(file);const H=(rows[0]||[]).map(h=>String(h??''));const idI=hIdx(H,/رقم/);if(idI<0)return'لم أجد عمود "رقم الموظف".';
+  const ci=Object.fromEntries(Object.entries(COMPRE).map(([k,re])=>[k,hIdx(H,re)]).filter(x=>x[1]>=0)), li=hIdx(H,/ترخيص|التصنيف المهني|انتهاء/);
+  let ok=0,bad=0;for(const r of rows.slice(1)){const id=String(r[idI]??'').trim().slice(0,20);if(!id)continue;const m=E.comp[id]=E.comp[id]||{};
+    for(const k in ci){const v=compVal(r[ci[k]]);if(v===undefined)bad++;else if(v)m[k]=v}
+    if(li>=0){const d=toDate(r[li]);if(d)m.lic=iso(d)}ok++}
+  persist();logAct('استيراد الكفاءات والتراخيص',`${ok} موظفًا`);
+  return`قُرئت بيانات ${ok} موظفًا، و${Object.keys(ci).length} كفاءات${li>=0?' مع تاريخ الترخيص':''}.${bad?` ${bad} خانة بقيمة غير معروفة تُركت.`:''}`}
+async function importInc(file){const rows=await readTable(file);const H=(rows[0]||[]).map(h=>String(h??''));
+  const di=hIdx(H,/تاريخ/),ui=hIdx(H,/قسم/),si=hIdx(H,/مناوب|شفت|وردي/),ti=hIdx(H,/نوع/),ei=hIdx(H,/رقم/);if(di<0||ui<0)return'لم أجد عمودي التاريخ والقسم.';
+  const units=Object.values(E.units);let ok=0,bad=0;
+  for(const r of rows.slice(1)){const d=toDate(r[di]),un2=nz(r[ui]);const u=units.find(x=>un2&&(nz(x.unit).includes(un2)||un2.includes(nz(String(x.unit).split(' - ').pop()))));
+    const sl=si>=0?codeOf(r[si],u?.sys||12):null;if(!d||!u||!sl||!WORK.has(sl)){bad++;continue}
+    E.inc.push({date:iso(d),unit:u.key,slot:sl,type:String(r[ti]??'أخرى').slice(0,60)||'أخرى',nid:ei>=0?String(r[ei]??'').trim().slice(0,20):''});ok++}
+  persist();logAct('استيراد بلاغات السلامة',`${ok} بلاغًا`);
+  return`أُضيف ${ok} بلاغًا.${bad?` وتُرك ${bad} صفًا: تاريخ أو قسم أو مناوبة غير مطابقة لجدول محفوظ.`:''}`}
+async function importVisits(file){const rows=await readTable(file);const H=(rows[0]||[]).map(h=>String(h??''));
+  const I={f:hIdx(H,/منشا/),dom:hIdx(H,/مجال/),obs:hIdx(H,/ملاحظ/),pri:hIdx(H,/اولويه/),act:hIdx(H,/اجراء/),own:hIdx(H,/مسؤول/),due:hIdx(H,/مهله|موعد/)};if(I.f<0||I.obs<0)return'لم أجد عمودي المنشأة والملاحظة.';
+  let ok=0;for(const r of rows.slice(1)){const g=k=>I[k]>=0?String(r[I[k]]??'').trim():'';if(!g('f')||!g('obs'))continue;
+    const dv=I.due>=0?r[I.due]:null,dd=toDate(dv);const due=dd?daysTo(dd):(+dv||30);
+    plan.push({id:Math.max(0,...plan.map(p=>p.id))+1,f:g('f').slice(0,80),dom:g('dom').slice(0,40)||'أخرى',obs:g('obs').slice(0,200),pri:['عالية','متوسطة','منخفضة'].includes(g('pri'))?g('pri'):'متوسطة',act:g('act').slice(0,200),own:g('own').slice(0,60),v:0,due,closed:null});ok++}
+  persistPlan();logAct('استيراد ملاحظات زيارات',`${ok} ملاحظة`);return`أُضيفت ${ok} ملاحظة للخطط التحسينية.`}
+const KINDS=['سياسة أو إجراء','دليل أو معيار','نموذج','تقرير','بيانات','عرض تقديمي','أخرى'];
+async function uploadLib(){
+  const f=$('#libfile').files[0];if(!f)return'اختر ملفًا.';
+  if(ACC.mode==='supa'){if(f.size>26214400)return'الحد الأقصى 25 م.ب.';const path=ACC.me+'/'+Date.now().toString(36)+'-'+f.name.replace(/[^\w.\-]+/g,'_').slice(-80);const up=await SB.storage.from('library').upload(path,f,{contentType:f.type||'application/octet-stream'});if(up.error)return'تعذر الرفع: '+up.error.message;
+    const row={title:($('#libt').value.trim()||f.name).slice(0,120),kind:$('#libk').value,fac:($('#libf').value.trim()||'عام').slice(0,80),path,size:f.size,mime:f.type,file_name:f.name.slice(0,120)};const ins=await SB.from('library').insert(row);if(ins.error){await SB.storage.from('library').remove([path]);return'تعذر الحفظ: '+ins.error.message}logAct('رفع ملف للمكتبة',row.title);await reloadSupaLists();render();return'رُفع الملف: '+row.title}if(!ASSETS||!DB||!ACC.me)return'رفع الملفات غير متاح لك في هذا العرض. يحتاج صلاحية "مساهم" أو أعلى في مشاركة الصفحة.';
+  if(!ACC.libReady)return'انتظر قليلًا حتى تُحمَّل المكتبة.';
+  const r=await ASSETS.upload(f);
+  const it={id:r.id,url:r.url,title:($('#libt').value.trim()||f.name).slice(0,120),kind:$('#libk').value,fac:($('#libf').value.trim()||'عام').slice(0,80),size:r.sizeBytes,type:r.contentType,name:f.name.slice(0,120),at:Date.now()};
+  ACC.myLib=[it,...ACC.myLib];const items=ACC.myLib;await queue(()=>DB.doc('library/'+ACC.me).set({items}));logAct('رفع ملف للمكتبة',it.title);return'رُفع الملف: '+it.title}
+async function delLib(uid,id){
+  if(ACC.mode==='supa'){const it=ACC.library.find(x=>x.id===id);if(!it)return;const {error}=await SB.from('library').delete().eq('id',id);if(error)return;await SB.storage.from('library').remove([it.path]);logAct('حذف ملف من المكتبة',it.title);await reloadSupaLists();render();return}
+  if(uid===ACC.me){ACC.myLib=ACC.myLib.filter(x=>x.id!==id);const items=ACC.myLib;await queue(()=>DB.doc('library/'+uid).set({items}))}
+  else if(ACC.admin){const items=ACC.library.filter(x=>x.uid===uid&&x.id!==id).map(({uid:_,...x})=>x);await queue(()=>DB.doc('library/'+uid).set({items}))}else return;
+  try{await ASSETS?.delete(id)}catch(e){}logAct('حذف ملف من المكتبة',id)}
+const fsize=b=>b>1048576?f1(b/1048576)+' م.ب':Math.max(1,Math.round(b/1024))+' ك.ب';
+function vImports(){
+  const units=Object.values(E.units).filter(u=>inScope(u.fac)||!ACC.facs);
+  const card=(t,d,feat,body)=>`<div class="panel"><h2>${t}</h2><p class="note">${d}</p>${can(feat,2)?body:'<p class="note"><span class="pill warn">لا تملك صلاحية التعديل على هذا القسم</span></p>'}</div>`;
+  const tpl=k=>`<button class="btn g" data-tpl="${k}">نسخ قالب الأعمدة</button>`;
+  const lib=ACC.library.filter(x=>!ACC.facs||x.fac==='عام'||inScope(x.fac)).sort((a,b)=>b.at-a.at);
+  return `<div class="panel"><h2>مركز الاستيراد</h2><p class="finding">ارفع أي جدول أو ملف يدعم عمل المنصة من مكان واحد.</p><p class="note">ملفات Excel وCSV تُقرأ داخل جهازك وتُضاف لمسودات هذا الجهاز، وأعمدة الأسماء والهوية تُحذف تلقائيًا. أما الملفات الداعمة في المكتبة فتُحفظ في المنصة ويراها من لديه صلاحية المكتبة.</p></div>
+  ${card('ملف القوى العاملة','البيانات الأساسية للتمريض: يكشف التسرب والمؤهلات والعقود.','hrUpload',`<input type="file" id="hrfile" accept=".xlsx,.xls,.csv" aria-label="ملف القوى العاملة"><p class="msg" id="hrmsg"></p>${HR?`<p class="note">محمّل الآن: ${esc(HR.file)} · <a href="#hr">عرض التحليل</a></p>`:''}`)}
+  ${card('جداول المناوبات','صف لكل موظف: الرقم الوظيفي، ثم أيام الشهر بالكلمات (صباحي، مسائي، ليلي، راحة، إجازة، تكليف، مرضي) أو بحروفها.','entry',`<div class="grid">
+    <label>القسم<select id="isU"><option value="new">قسم جديد</option>${units.map(u=>`<option value="${esc(u.key)}" ${u.key===E.cur?'selected':''}>${esc(u.unit||'قسم')} · ${esc(u.month)}</option>`).join('')}</select></label>
+    <label>اسم القسم الجديد<input id="isN" placeholder="مثلًا: العناية المركزة"></label><label>المنشأة<input id="isF" list="facl3"></label>
+    <label>الشهر<input type="month" id="isM" value="${esc(newUnit().month)}"></label><label>نظام الدوام<select id="isS"><option value="12">12 ساعة</option><option value="9.5">9.5 ساعة</option><option value="8">8 ساعات</option></select></label></div>
+    <datalist id="facl3">${[...new Set(HR?HR.recs.map(r=>r.actFac):[])].map(f=>`<option value="${esc(f)}">`).join('')}</datalist>
+    <div class="row" style="margin-top:10px"><input type="file" id="impSched" accept=".xlsx,.xls,.csv" aria-label="ملف الجدول" style="max-width:360px">${tpl('sched')}</div><p class="msg" id="msgSched"></p>`)}
+  ${card('الكفاءات والتراخيص','صف لكل موظف: الرقم الوظيفي، ثم عمود لكل كفاءة بقيمة سارية أو منتهية أو لا توجد، وعمود انتهاء الترخيص.','entryComp',`<div class="row"><input type="file" id="impComp" accept=".xlsx,.xls,.csv" aria-label="ملف الكفاءات" style="max-width:360px">${tpl('comp')}</div><p class="msg" id="msgComp"></p>`)}
+  ${card('بلاغات السلامة','صف لكل بلاغ: التاريخ، والقسم كما في جدول المناوبات، والمناوبة، والنوع، والرقم الوظيفي إن وُجد.','entryInc',`<div class="row"><input type="file" id="impInc" accept=".xlsx,.xls,.csv" aria-label="ملف البلاغات" style="max-width:360px">${tpl('inc')}</div><p class="msg" id="msgInc"></p>`)}
+  ${card('ملاحظات الزيارات الميدانية','صف لكل ملاحظة: المنشأة، والمجال، والملاحظة، والأولوية، والإجراء، والمسؤول، والمهلة (تاريخ أو عدد أيام).','visits',`<div class="row"><input type="file" id="impVis" accept=".xlsx,.xls,.csv" aria-label="ملف الملاحظات" style="max-width:360px">${tpl('visits')}</div><p class="msg" id="msgVis"></p>`)}
+  <div class="panel"><h2>مكتبة الملفات الداعمة</h2><p class="note">السياسات المعتمدة، وأدلة المعايير، والنماذج، والتقارير، وأي ملف يدعم تطوير المنصة. لا ترفع ملفات فيها أسماء موظفين أو أرقام هوية أو بيانات مرضى.</p>
+   ${can('library',2)?`<div class="grid"><label>الملف<input type="file" id="libfile"></label><label>العنوان<input id="libt" placeholder="مثلًا: سياسة تعديل الجداول"></label><label>النوع<select id="libk">${KINDS.map(k=>`<option>${k}</option>`).join('')}</select></label><label>المنشأة<input id="libf" list="facl3" placeholder="عام"></label></div><div class="row" style="margin-top:10px"><button class="btn t" id="libup">رفع للمكتبة</button></div><p class="msg" id="libmsg"></p>`:''}
+   ${!['shared','supa'].includes(ACC.mode)?'<p class="note">المكتبة تعمل عند فتح المنصة من Claude أو بعد تسجيل الدخول.</p>':lib.length?`<div class="scroll"><table class="stack"><thead><tr><th>العنوان</th><th>النوع</th><th>المنشأة</th><th>الحجم</th><th>رفعه</th><th></th></tr></thead><tbody>${lib.map(x=>`<tr><td>${x.path?`<button class="btn g" data-libget="${esc(x.id)}" style="min-height:36px;padding:4px 10px">${esc(x.title)}</button>`:/^(\/_blob\/|https:\/\/)/.test(x.url||'')?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>`:esc(x.title)}<br><span class="src">${esc(x.name||'')}</span></td><td>${esc(x.kind)}</td><td>${esc(x.fac)}</td><td class="n">${fsize(+x.size||0)}</td><td data-uname="${esc(x.uid)}">…</td><td>${x.uid===ACC.me||ACC.admin?`<button class="btn g" data-libdel="${esc(x.uid)}|${esc(x.id)}" style="min-height:36px;padding:4px 10px">حذف</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">لا ملفات بعد.</p>'}</div>`;
+}
+
+/* ---------- standalone backend (Supabase) ---------- */
+let SB=null;const UDOM='users.n1nursing.app';
+const isMgr=()=>(ACC.mode==='shared'&&ACC.admin)||(ACC.mode==='supa'&&can('admin',2));
+async function initSupa(){
+  const c=window.SUPA_CONFIG;if(!c||!window.supabase)return false;
+  SB=window.supabase.createClient(c.url,c.key,{auth:{persistSession:true,autoRefreshToken:true}});
+  ACC.mode='login';ACC.admin=false;ACC.role=null;
+  const {data}=await SB.auth.getSession();
+  if(data.session)await loadSupa(data.session);else render();
+  SB.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&ACC.mode!=='login')goLogin()});
+  return true}
+function goLogin(){ACC={...ACC,mode:'login',me:null,role:null,facs:null,admin:false,myMem:null,members:[],library:[],audit:[],unames:{}};if(HR)applyScope();render()}
+async function loadSupa(session){
+  ACC.me=session.user.id;ACC.mode='supa';ACC.admin=false;ACC.loading=true;render();
+  const [m,c]=await Promise.all([SB.from('members').select('*').eq('user_id',ACC.me).maybeSingle(),SB.from('app_config').select('roles').eq('id',1).maybeSingle()]);
+  ACC.myMem=m.data||null;if(c.data?.roles)ACC.roles=clone(c.data.roles);ACC.loading=false;ACC.myAuditReady=true;ACC.libReady=true;
+  ACC.unames={};if(ACC.myMem)ACC.unames[ACC.me]=ACC.myMem.username;
+  refreshSupa();await reloadSupaLists();render()}
+function refreshSupa(){const m=ACC.myMem;ACC.role=m&&m.active!==false&&ACC.roles[m.role]?m.role:null;ACC.facs=ACC.role&&ACC.roles[ACC.role].scope==='facility'?(m.facs||[]):null;applyScope()}
+async function reloadSupaLists(){
+  if(can('admin',2)){const [mm,au]=await Promise.all([SB.from('members').select('*').order('created_at'),SB.from('audit').select('*').order('at',{ascending:false}).limit(80)]);
+    ACC.members=(mm.data||[]).map(x=>({...x,id:x.user_id}));for(const x of ACC.members)ACC.unames[x.user_id]=x.username;
+    ACC.audit=(au.data||[]).map(a=>({at:Date.parse(a.at),act:a.act,detail:a.detail,uid:a.actor}))}
+  if(can('library')){const {data}=await SB.from('library').select('*').order('created_at',{ascending:false});ACC.library=(data||[]).map(x=>({id:x.id,title:x.title,kind:x.kind,fac:x.fac,size:x.size,name:x.file_name,path:x.path,uid:x.owner,at:Date.parse(x.created_at)}))}}
+const fn=async body=>{const {data,error}=await SB.functions.invoke('admin-users',{body});if(error){let m=error.message;try{const j=await error.context.json();m=j.message||j.error||m}catch(e){}throw new Error(m)}return data};
+function vLogin(){return `<div class="panel" style="max-width:460px;margin:30px auto"><h2>تسجيل الدخول</h2>
+  <form id="loginF"><label style="display:block">اسم المستخدم<input id="lu" autocomplete="username" required dir="ltr"></label>
+  <label style="display:block;margin-top:10px">كلمة المرور<input id="lp" type="password" autocomplete="current-password" required dir="ltr"></label>
+  <div class="row" style="margin-top:12px"><button class="btn t">دخول</button></div><p class="msg" id="lmsg"></p></form>
+  <details style="margin-top:14px"><summary>إعداد المنصة لأول مرة</summary><p class="note">لمدير المنصة فقط، مرة واحدة. أدخل رمز الإعداد، واختر اسم مستخدم وكلمة مرور لحسابك.</p>
+  <form id="bootF"><label style="display:block">رمز الإعداد<input id="bc" required dir="ltr" autocomplete="off"></label>
+  <label style="display:block;margin-top:10px">اسم المستخدم (إنجليزي)<input id="bu" required dir="ltr" autocomplete="username"></label>
+  <label style="display:block;margin-top:10px">كلمة المرور (8 خانات على الأقل)<input id="bp" type="password" required minlength="8" dir="ltr" autocomplete="new-password"></label>
+  <div class="row" style="margin-top:12px"><button class="btn">إنشاء حساب المدير</button></div><p class="msg" id="bmsg"></p></form></details></div>`}
+function membersSupa(){const roles=ACC.roles,rk=Object.keys(roles);
+  return `<div class="panel"><h2>الحسابات وأدوارها</h2>
+   <p class="note">أنشئ حسابًا لكل مستخدم باسم مستخدم وكلمة مرور مؤقتة، وأرسلها له بطريقة آمنة. يقدر يغيّرها بعد الدخول من هذه الصفحة.</p>
+   <form id="newUF"><div class="grid"><label>اسم المستخدم (إنجليزي)<input id="nu" required dir="ltr" autocomplete="off" placeholder="rafha.nd"></label><label>كلمة مرور مؤقتة<input id="np" type="password" required minlength="8" dir="ltr" autocomplete="new-password"></label>
+   <label>الدور<select id="nr">${rk.map(k=>`<option value="${esc(k)}">${esc(roles[k].name)}</option>`).join('')}</select></label><label>المنشآت (لأدوار المنشأة)<input id="nf" list="facl2" placeholder="مستشفى رفحاء العام"></label></div>
+   <div class="row" style="margin-top:10px"><button class="btn t">إنشاء الحساب</button></div></form>
+   <div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>اسم المستخدم</th><th>الدور</th><th>المنشآت</th><th>الحالة</th><th>كلمة المرور</th><th></th></tr></thead><tbody>
+   ${ACC.members.map(m=>`<tr><td class="n" dir="ltr"><b>${esc(m.username)}</b></td><td><select data-mrole="${esc(m.id)}" aria-label="الدور" ${m.id===ACC.me?'disabled':''}>${rk.map(k=>`<option value="${esc(k)}" ${k===m.role?'selected':''}>${esc(roles[k].name)}</option>`).join('')}</select></td>
+    <td>${roles[m.role]?.scope==='facility'?`<input data-mfacs="${esc(m.id)}" value="${esc((m.facs||[]).join('، '))}" list="facl2" aria-label="المنشآت">`:'<span class="src">كل المنشآت</span>'}</td>
+    <td>${m.id===ACC.me?'<span class="pill ok">أنت</span>':`<button class="btn g" data-mact="${esc(m.id)}" style="min-height:36px;padding:4px 10px">${m.active===false?'موقوف: تفعيل':'فعّال: إيقاف'}</button>`}</td>
+    <td>${m.id===ACC.me?'':`<button class="btn g" data-mpw="${esc(m.id)}" style="min-height:36px;padding:4px 10px">تعيين كلمة جديدة</button>`}</td>
+    <td>${m.id===ACC.me?'':`<button class="btn g" data-mdel="${esc(m.id)}" style="min-height:36px;padding:4px 10px">حذف</button>`}</td></tr>`).join('')}</tbody></table></div>
+   <div id="pwbox"></div>
+   <datalist id="facl2">${[...new Set([...(HR?HR.all.map(r=>r.actFac):[]),...Object.values(E.units).map(u=>u.fac).filter(Boolean)])].map(f=>`<option value="${esc(f)}">`).join('')}</datalist></div>`}
+function myPwPanel(){return `<div class="panel"><h2>تغيير كلمة المرور</h2><form id="myPwF" class="row"><input id="mp1" type="password" minlength="8" required autocomplete="new-password" dir="ltr" aria-label="كلمة المرور الجديدة" placeholder="كلمة المرور الجديدة" style="max-width:320px"><button class="btn g">حفظ</button><button class="btn g" type="button" id="logout">تسجيل الخروج</button></form><p class="msg" id="mpmsg"></p></div>`}
+
+/* ---------- views ---------- */
+const TABS=[['dashboard','لوحة المتابعة'],['chain','سلسلة الأثر'],['hours','ساعات العمل'],['leak','التسرب من الجداول'],['hr','البيانات الأساسية'],['safety','بلاغات السلامة'],['comp','الكفاءات والتراخيص'],['visits','الزيارات والخطط'],['agents','الموظفون الافتراضيون'],['entry','إدخال البيانات'],['imports','مركز الاستيراد'],['admin','الإدارة والصلاحيات']];
+const tone=(v,good,bad,lower)=>v==null||isNaN(v)?'warn':lower?(v<=good?'ok':v>=bad?'bad':'warn'):(v>=good?'ok':v<=bad?'bad':'warn');
+const TONEN={ok:'ضمن الحد',warn:'يحتاج متابعة',bad:'خطر'};
+const EV={
+ ppn:['كل مريض إضافي لكل ممرض ارتبط بزيادة 7% في الوفيات خلال 30 يومًا و23% في الاحتراق','https://www.nmlegis.gov/handouts/LHHS%20081312%20Item%200%20Hospital%20Nurse%20Staffing.pdf','Aiken، JAMA 2002'],
+ long:['المناوبات من 12.5 ساعة فأكثر ارتبطت بنحو 3 أضعاف احتمال الخطأ','https://psnet.ahrq.gov/issue/working-hours-hospital-staff-nurses-and-patient-safety','Rogers، Health Affairs 2004'],
+ l12:['مناوبات 12 ساعة فأكثر: عدم رضا أعلى 40% ونية ترك أعلى 29%','https://eprints.soton.ac.uk/381129','Dall\'Ora، BMJ Open 2015'],
+ qr:['الراحة أقل من 11 ساعة رفعت الإجازات المرضية في الشهر التالي','https://oem.bmj.com/content/74/7/496.long','Vedaa، 2017'],
+ burn:['الاحتراق ارتبط بالأخطاء الدوائية والسقوط والعدوى والرعاية الفائتة','https://pmc.ncbi.nlm.nih.gov/articles/PMC11539016/','Li، JAMA Netw Open 2024'],
+ miss:['نقص الطاقم ارتبط بزيادة الرعاية التي تُترك دون تنفيذ في 14 دراسة','https://eprints.soton.ac.uk/418449','Griffiths، مراجعة منهجية']};
+const ev=k=>`<p class="src">${esc(EV[k][0])} · <a href="${EV[k][1]}">${esc(EV[k][2])}</a></p>`;
+const un=id=>esc(U[id]?.n||id);
+const PORTAL='#admin';
+
+function kpis(){
+  const clin=staff.filter(p=>p.a.sh.length), leaks=staff.filter(p=>p.a.leak), rets=staff.filter(p=>p.ret);
+  const meet=S.slots.filter(s=>s.meet).length/Math.max(1,S.slots.length), fixed=clin.filter(p=>p.a.fixedDay).length;
+  const fat=clin.filter(p=>p.a.fat.length).length/Math.max(1,clin.length);
+  const sick=staff.reduce((a,p)=>a+p.a.sick,0)/Math.max(1,staff.reduce((a,p)=>a+p.a.sh.length+p.a.sick,0));
+  const lic=S.licKnown?staff.filter(p=>p.lic!=null&&p.lic>0).length/S.licKnown:null, ps=planStat(plan), retFit=rets.length?rets.filter(p=>p.fit&&!p.a.leak).length/rets.length:null;
+  const hrOut=HR?HR.st.byCat.find(x=>x.k==='out').n:null;
+  return [
+   ['توزيع الطاقم مقابل النسب',pct(meet),'من المناوبات حققت النسبة',tone(meet,.9,.75),'chain','العجز يرفع عدد المرضى لكل ممرض، ثم الإرهاق ثم الخطر على المرضى'],
+   ['التسرب من العمل السريري',HR?nf(hrOut)+' موظفًا':nur(leaks.length),HR?pct(hrOut/HR.st.n)+' من طاقم التمريض في البيانات الأساسية':f1(leaks.reduce((a,p)=>a+p.a.lost,0)/exp7())+' وظيفة سريرية مفقودة في الجداول',HR?tone(hrOut/HR.st.n,.03,.1,1):tone(leaks.length,1,5,1),HR?'hr':'leak','عجز خفي خلف عدد وظيفي مكتمل على الورق'],
+   ['أنماط جدولة مرهقة',pct(fat),'من الطاقم السريري لديه مؤشر إرهاق',tone(fat,.1,.25,1),'hours','الإرهاق يقلل التركيز في آخر المناوبة ويرفع الأخطاء'],
+   ['عدالة توزيع الشفتات',fixed+' مثبّتين','على الصباحي بلا أي مناوبة ليلية',tone(fixed,1,4,1),'hours','يتحمل غيرهم الليل فيتراكم إرهاقهم'],
+   ['صحة الطاقم',pct(sick),'من أيام العمل إجازات مرضية',tone(sick,.03,.06,1),'hours','الإجازات المفاجئة تصنع عجزًا غير مخطط'],
+   ['العائدون بمؤهلات عليا',HR?nf(HR.st.highqMis.length)+' من '+nf(HR.st.highq.length):pct(retFit),HR?'من حملة المؤهلات العليا خارج العمل التمريضي أو يحتاج مراجعة':'في مواقع تستفيد من مؤهلاتهم',HR?tone(HR.st.highqMis.length/Math.max(1,HR.st.highq.length),.1,.3,1):tone(retFit,.8,.5),HR?'hr':'leak','ضياع الخبرة يفقد الأقسام قيادة سريرية'],
+   ['سد فجوات الكفاءات',pct(S.compValid),S.compValid==null?'لم تُدخل بعد':'من الكفاءات المطلوبة سارية',tone(S.compValid,.9,.75),S.compValid==null?'entry-comp':'comp','ممرض غير مؤهل لمهمة يرفع خطر الخطأ'],
+   ['التراخيص السارية',pct(lic),lic==null?'لم تُدخل بعد':S.lic.filter(p=>p.lic<=0).length+' منتهية و'+S.lic.filter(p=>p.lic>0).length+' تنتهي خلال 60 يومًا',tone(lic,.98,.9),lic==null?'entry-comp':'comp','ممارس بلا ترخيص ساري مخالفة نظامية وخطر'],
+   ['إغلاق ملاحظات الزيارات في مهلتها',pct(ps),plan.filter(isOver).length+' ملاحظة متأخرة مفتوحة',tone(ps,.85,.6),'visits','كل ملاحظة مفتوحة خطر قائم على المرضى'],
+   ['بلاغات السلامة في المناوبات الناقصة',S.inc.length?f1(S.incRate.short)+' لكل 100':'—',S.inc.length?'مقابل '+f1(S.incRate.ok)+' في المناوبات المكتملة':'لم تُدخل بلاغات بعد',S.inc.length?tone(S.incRate.short/Math.max(.01,S.incRate.ok),1.2,2,1):'warn',S.inc.length?'safety':'entry-inc','ربط كل بلاغ بحال القسم وقت وقوعه'],
+   ['القرارات الموثقة بمبرر','82%','من سجل القرارات (تجريبي)','warn','#','قرار بلا مبرر يفتح باب المحاباة'],
+   ['زمن الرد على الإدارة الإقليمية','3.4 يوم','متوسط آخر 30 يومًا (تجريبي)','warn','#','التأخر يعطل المتابعة الإقليمية'],
+   ['رفض الإجازات بسبب موثق','64%','من حالات الرفض (تجريبي)','bad','#','حرمان من الراحة دون مبرر يراكم الإجهاد'],
+   ['التدخلات من جهات عليا','5 تدخلات','3 من إدارة المنشأة و2 من التجمع (تجريبي)','warn','#','تُسجَّل بمصدرها في سجل القرارات']];
+}
+
+function vDashboard(){
+  const worst=S.units.slice().sort((a,b)=>a.meet-b.meet)[0];
+  const leaks=staff.filter(p=>p.a.leak), alerts=[];
+  if(HR){const o=HR.st.byCat.find(x=>x.k==='out').n;alerts.push(['hi',`${nf(o)} من طاقم التمريض يعملون فعليًا خارج العمل التمريضي حسب البيانات الأساسية.`]);if(HR.st.away.length)alerts.push(['',`${nf(HR.st.away.length)} يعملون في غير المنشأة المسجلة لوظائفهم.`])}
+  for(const u of S.units){if(u.worst&&u.worst.meet<.7)alerts.push(['hi',`${u.u.n}: المناوبة ال${SLOTN[u.worst.sl]}ة لم تحقق النسبة في ${pct(1-u.worst.meet)} من الأيام.`])}
+  if(leaks.length)alerts.push(['hi',`${nur(leaks.length)} في الجداول خارج العمل السريري، أي ${f1(leaks.reduce((a,p)=>a+p.a.lost,0)/exp7())} وظيفة مفقودة.`]);
+  const tq=staff.filter(p=>p.a.qr);if(tq.length)alerts.push(['',`${nur(tq.length)} عادوا للعمل بعد راحة أقل من 11 ساعة.`]);
+  if(plan.filter(isOver).length)alerts.push(['',`${plan.filter(isOver).length} ملاحظات زيارات تجاوزت مهلة الإغلاق.`]);
+  return `<section class="hero">
+   <div class="panel"><p class="finding">${worst.meet>=.95?`التغطية جيدة: حتى أضعف الأقسام (${esc(worst.u.n)}) حقق النسبة المعتمدة في ${pct(worst.meet)} من مناوباته.`:`${esc(worst.u.n)} الأضعف تغطية: حقق ${pct(worst.meet)} فقط من مناوباته النسبة المعتمدة، وأسوأها المناوبة ال${SLOTN[worst.worst.sl]}ة.`}</p>
+   <p class="note">${MODE==='real'?'من الجداول المُدخلة':'جداول تجريبية'} · ${fmt(day(0))} إلى ${fmt(day(DAYS-1))} · ${staff.length} ممرضًا في ${UNITS.length===1?'قسم واحد':UNITS.length===2?'قسمين':UNITS.length+' أقسام'}.${MODE==='sample'?' نسب المرضى لكل ممرض قيم تجريبية، تُستبدل بنسب دليل المركز السعودي لسلامة المرضى.':''}</p>
+   <div class="bars">${S.units.map(u=>`<div class="b"><span>${esc(u.u.n)}</span><span class="tr"><span class="fl ${tone(u.meet,.9,.75)}" style="width:${u.meet*100}%"></span></span><span class="n">${pct(u.meet)}</span></div>`).join('')}</div>
+   <p class="src">نسبة المناوبات التي حققت النسبة المعتمدة لكل قسم</p></div>
+   <div class="panel"><h2>ما يحتاج قرارًا الآن</h2><ul class="alerts">${alerts.slice(0,7).map(a=>`<li class="${a[0]}">${esc(a[1])}</li>`).join('')}</ul>
+   ${HR?'':'<p class="note">ارفع ملف القوى العاملة في <a href="#hr">البيانات الأساسية</a> لكشف التسرب على مستوى التجمع.</p>'}</div>
+  </section>
+  <h2 style="margin-top:6px">المؤشرات الأربعة عشر</h2>
+  <p class="note">كل مؤشر معه أثره على الطاقم وسلامة المرضى. آخر أربعة تأتي من سجل القرارات في البوابة، وقيمها هنا تجريبية.</p>
+  <div class="kpis">${kpis().map(k=>`<a class="kpi ${k[3]}" href="${k[4]==='#'?PORTAL:'#'+k[4]}"><div class="t"><span>${esc(k[0])}</span><span class="pill ${k[3]}">${TONEN[k[3]]}</span></div><div class="v n">${esc(k[1])}</div><div class="c">${esc(k[2])}</div><div class="c" style="margin-top:6px;color:var(--ink)">${esc(k[5])}</div></a>`).join('')}</div>`;
+}
+
+let selUnit=null;
+function vChain(){
+  if(!U[selUnit])selUnit=S.units.slice().sort((a,b)=>a.meet-b.meet)[0].u.id;
+  const x=S.units.find(u=>u.u.id===selUnit), inc=S.inc.filter(i=>i.u===selUnit);
+  const shifts=S.slots.filter(s=>s.u===selUnit).reduce((a,s)=>a+s.on,0), hidden=Math.max(0,x.roster-x.eff);
+  const steps=[
+   ['العجز الخفي',f1(hidden)+' وظيفة',`على الورق ${x.roster} ممرضًا، والعامل فعليًا ما يعادل ${f1(x.eff)}. منها ${f1(x.leakFTE)} بسبب التسرب.`,tone(hidden/Math.max(1,x.roster),.15,.3,1)],
+   ['المرضى لكل ممرض',f1(x.ppn),`المعتمد ${x.u.ratio}. لم تتحقق النسبة في ${pct(1-x.meet)} من المناوبات.`,tone(x.meet,.9,.75)],
+   ['العبء على الباقين',f1(x.avgWk)+' س/أسبوع','متوسط ساعات الطاقم السريري أسبوعيًا.',tone(x.avgWk,42,48,1)],
+   ['الإرهاق',nur(x.fatN),`لديهم مؤشر إرهاق في الجدول، منها ${x.qr} عودة سريعة.`,tone(x.fatShare,.1,.25,1)],
+   ['صحة الطاقم',pct(x.sickRate),'من أيام العمل إجازات مرضية.',tone(x.sickRate,.03,.06,1)],
+   ['سلامة المرضى',inc.length+' بلاغات',`${f1(inc.length/Math.max(1,shifts)*100)} لكل 100 مناوبة ممرض، ${inc.filter(i=>!i.meet).length} منها في مناوبات ناقصة.`,inc.filter(i=>!i.meet).length>inc.length/2?'bad':inc.length?'warn':'ok']];
+  return `<div class="panel"><h2>سلسلة الأثر في ${esc(x.u.n)}</h2>
+  <p class="note">من نقص الطاقم إلى الخطر على المريض، بأرقام القسم في فترة التحليل.</p>
+  <div class="row" role="group" aria-label="اختيار القسم">${UNITS.map(u=>`<button class="btn g" data-unit="${esc(u.id)}" aria-pressed="${u.id===selUnit}">${esc(u.n)}</button>`).join('')}</div>
+  <div class="chain">${steps.map(s=>`<div class="step ${s[3]}"><div class="k">${s[0]}</div><div class="v n">${esc(s[1])}</div><div class="d">${esc(s[2])}</div></div>`).join('')}</div>
+  <h3>التغطية حسب المناوبة</h3>
+  <div class="bars">${x.bySl.map(b=>`<div class="b"><span>${SLOTN[b.sl]}</span><span class="tr"><span class="fl ${tone(b.meet,.9,.75)}" style="width:${b.meet*100}%"></span></span><span class="n">${pct(b.meet)}</span></div>`).join('')}</div>
+  <h3>السند العلمي لكل حلقة</h3>${ev('miss')}${ev('ppn')}${ev('long')}${ev('qr')}${ev('burn')}</div>`;
+}
+
+let hUnit='all',selN=null;
+const strip=p=>`<div class="strip" style="grid-template-columns:repeat(${DAYS},minmax(0,1fr))" aria-label="جدول الشهر">${p.codes.map((c,d)=>`<span class="c-${c||'x'}" title="${fmt(day(d))}: ${CODE[c]}">${LET[c]||'·'}</span>`).join('')}</div><p class="src">ص صباحي · م مسائي · ل ليلي · ر راحة · إ إجازة · ت تكليف غير سريري · مر مرضي</p>`;
+function vHours(){
+  if(!U[hUnit])hUnit='all';
+  const list=staff.filter(p=>p.a.sh.length&&(hUnit==='all'||p.unit===hUnit)).sort((a,b)=>b.risk-a.risk||b.a.maxWk-a.a.maxWk);
+  const sp=selN&&staff.find(p=>p.id===selN);
+  return `<div class="panel"><h2>ساعات العمل وفترات الدوام</h2>
+  <p class="note">تُحسب من الجدول الفعلي. حدود التنبيه: أكثر من 48 ساعة في أي 7 أيام، أو راحة أقل من 11 ساعة، أو 4 ليالٍ متتالية، أو 5 أيام عمل متتالية في نظام 12 ساعة (6 في غيره). تُضبط على سياسة المنشأة.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>القسم</th><th>النظام</th><th>متوسط الأسبوع</th><th>ممرضون بمؤشر إرهاق</th><th>عودات سريعة</th><th>الإجازات المرضية</th></tr></thead><tbody>
+  ${S.units.map(u=>`<tr><td class="l">${esc(u.u.n)}</td><td>${u.u.sys} ساعة</td><td class="n">${f1(u.avgWk)} س</td><td class="n"><span class="pill ${tone(u.fatShare,.1,.25,1)}">${u.fatN} (${pct(u.fatShare)})</span></td><td class="n">${u.qr}</td><td class="n">${pct(u.sickRate)}</td></tr>`).join('')}</tbody></table></div>
+  ${ev('l12')}${ev('qr')}</div>
+  <div class="panel"><h2>الممرضون حسب خطر الإرهاق</h2>
+  <div class="row" style="max-width:340px"><select id="hUnit" aria-label="القسم"><option value="all">كل الأقسام</option>${UNITS.map(u=>`<option value="${esc(u.id)}" ${u.id===hUnit?'selected':''}>${esc(u.n)}</option>`).join('')}</select></div>
+  ${sp?`<div class="panel" style="margin-top:12px;background:var(--bg)"><b>${esc(sp.id)} · ${un(sp.unit)}</b> <span class="note">اضغط صفًا آخر للتبديل</span>${strip(sp)}<p class="note">${sp.a.fat.length?'مؤشرات: '+esc(sp.a.fat.join('، ')):'لا مؤشرات إرهاق'} · أقل راحة بين مناوبتين ${sp.a.minRest<99?f1(sp.a.minRest)+' ساعة':'—'}</p></div>`:'<p class="note">اضغط على أي ممرض لعرض جدوله.</p>'}
+  <div class="scroll"><table class="stack"><thead><tr><th>الرقم</th><th>القسم</th><th>أعلى أسبوع</th><th>عودات سريعة</th><th>أطول ليالٍ</th><th>أيام متتالية</th><th>مرضي</th><th>التنبيه</th></tr></thead><tbody>
+  ${list.map(p=>`<tr data-id="${esc(p.id)}" class="${p.id===selN?'sel':''}" tabindex="0"><td class="n"><b>${esc(p.id)}</b></td><td>${un(p.unit)}</td><td class="n">${f1(p.a.maxWk)} س</td><td class="n">${p.a.qr}</td><td class="n">${p.a.maxN}</td><td class="n">${p.a.maxRun}</td><td class="n">${p.a.sick}</td><td>${p.a.fat.map(f=>`<span class="pill bad">${esc(f)}</span>`).join('')||(p.a.fixedDay?'<span class="pill warn">مثبّت على الصباحي</span>':'<span class="pill ok">لا شيء</span>')}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+
+function vLeak(){
+  const L=staff.filter(p=>p.a.leak), lost=L.reduce((a,p)=>a+p.a.lost,0), rets=staff.filter(p=>p.ret);
+  return `<div class="panel"><h2>كشف التسرب من خلال الجداول</h2>
+  <p class="finding">${L.length?`${nur(L.length)} على قوة الأقسام خارج العمل السريري كليًا أو جزئيًا، وهذا يعادل ${f1(lost/exp7())} وظيفة سريرية مفقودة في الشهر.`:'لا يظهر تسرب في الجداول المُدخلة.'}</p>
+  <p class="note">الفحوصات: غياب كامل عن الجدول، ونسبة التكليف غير السريري (ت)، وتناقص المناوبات بين الأسبوع الأول والأخير. ${HR?'':'لكشف التسرب من البيانات الأساسية على مستوى التجمع، افتح <a href="#hr">البيانات الأساسية</a>.'}</p>
+  ${L.length?`<div class="scroll"><table class="stack"><thead><tr><th>الرقم</th><th>القسم</th><th>النمط</th><th>غير سريري</th><th>مناوبات الأسبوع الأول ← الأخير</th><th>ساعات سريرية مفقودة</th><th>مؤهل عالٍ</th></tr></thead><tbody>
+  ${L.map(p=>`<tr><td class="n"><b>${esc(p.id)}</b></td><td>${un(p.unit)}</td><td><span class="pill ${/معظم|غير مجدول/.test(p.a.leak)?'bad':'warn'}">${esc(p.a.leak)}</span></td><td class="n">${p.a.blank?'—':pct(p.a.nonClin)}</td><td class="n">${p.a.w1} ← ${p.a.w4}</td><td class="n">${Math.round(p.a.lost)} س</td><td>${p.ret?esc(p.ret):'—'}</td></tr>`).join('')}</tbody></table></div>`:''}
+  ${ev('ppn')}</div>
+  ${rets.length?`<div class="panel"><h2>حملة المؤهلات العليا في الجداول</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>الرقم</th><th>القسم</th><th>المؤهل</th><th>الوضع الحالي</th><th>يستفيد من مؤهله</th></tr></thead><tbody>
+  ${rets.map(p=>`<tr><td class="n"><b>${esc(p.id)}</b></td><td>${un(p.unit)}</td><td>${esc(p.ret)}</td><td>${p.a.leak?`<span class="pill bad">${esc(p.a.leak)}</span>`:'عمل سريري'}</td><td>${p.fit&&!p.a.leak?'<span class="pill ok">نعم</span>':'<span class="pill warn">يحتاج مراجعة</span>'}</td></tr>`).join('')}</tbody></table></div></div>`:''}`;
+}
+
+let hrFac='all';
+function vHR(){
+  const up=`<div class="panel"><h2>البيانات الأساسية للقوى العاملة</h2>
+   <div class="drop"><b>ارفع ملف القوى العاملة (Excel)</b><p class="note">يُقرأ داخل متصفحك فقط ولا يُرفع لأي خادم ولا يُحفظ. تُحذف فور القراءة أعمدة الهوية والأسماء والتواصل وتاريخ الميلاد والرواتب والمسير، ويتحول المدير المباشر إلى رمز.</p>
+   ${can('hrUpload',2)?'<input type="file" id="hrfile" accept=".xlsx,.xls,.csv" aria-label="ملف القوى العاملة">':'<p class="note"><span class="pill warn">رفع الملف متاح لمن لديه صلاحية الرفع</span></p>'}<p class="msg" id="hrmsg"></p></div>
+   ${HR?`<p class="note">الملف: ${esc(HR.file)} · ${nf(HR.st.n)} موظفًا · استُخدم ${HR.used} عمودًا وحُذف ${HR.dropped}، منها ${HR.sens.length} حساسة.</p>`:''}</div>`;
+  if(!HR)return up+`<div class="panel"><h2>ما الذي يكشفه الملف</h2><ul>
+   <li>التسرب: مقارنة <b>جهة الموظف الفعلية</b> و<b>نوع القسم الفعلي</b> بالعمل التمريضي.</li>
+   <li>العمل في غير المنشأة: مقارنة <b>جهة الوظيفة</b> بالجهة الفعلية.</li>
+   <li>المؤهلات العليا والتخصص الدقيق غير التمريضي.</li>
+   <li>حديثو الخبرة في العناية والطوارئ، والعقود القريبة الانتهاء، وأرصدة الإجازات المتراكمة.</li></ul></div>`;
+  const st=HR.st, facs=st.fac, recs=HR.recs.filter(r=>hrFac==='all'||r.actFac===hrFac);
+  const out=recs.filter(r=>r.cat==='out'||r.cat==='rev');
+  const o=st.byCat.find(x=>x.k==='out').n, mx=Math.max(...st.byCat.map(x=>x.n));
+  return up+`<div class="panel"><p class="finding">${nf(o)} من ${nf(st.n)} من طاقم التمريض (${pct(o/st.n)}) يعملون فعليًا خارج العمل التمريضي، و${nf(st.byCat.find(x=>x.k==='rev').n)} يحتاجون مراجعة تصنيف جهتهم.</p>
+   <div class="bars">${st.byCat.map(x=>`<div class="b"><span>${CAT[x.k][0]}</span><span class="tr"><span class="fl ${CAT[x.k][1]==='ok'?'':CAT[x.k][1]}" style="width:${x.n/mx*100}%"></span></span><span class="n">${nf(x.n)}</span></div>`).join('')}</div>
+   <p class="src">التصنيف آلي من نص الجهة الفعلية. صحّح أي جهة من "قواعد التصنيف" أسفل الصفحة فيُعاد الحساب.</p></div>
+  <div class="panel"><h2>حسب المنشأة الفعلية</h2><div class="scroll"><table class="stack"><thead><tr><th>المنشأة</th><th>الطاقم</th><th>سريري</th><th>مساند</th><th>خارج التمريض</th><th>إيفاد</th><th>مراجعة</th><th>حديثو الخبرة في العناية والطوارئ</th></tr></thead><tbody>
+   ${facs.map(f=>`<tr><td class="l">${esc(f.f)}</td><td class="n">${nf(f.n)}</td><td class="n">${nf(f.clin)}</td><td class="n">${nf(f.sup)}</td><td class="n"><span class="pill ${tone(f.outShare,.03,.1,1)}">${nf(f.out)} (${pct(f.outShare)})</span></td><td class="n">${nf(f.study)}</td><td class="n">${nf(f.rev)}</td><td class="n">${f.crit?nf(f.critNew)+' من '+nf(f.crit):'—'}</td></tr>`).join('')}</tbody></table></div></div>
+  <div class="panel"><h2>أكثر الجهات غير التمريضية التي يعمل فيها ممرضون</h2><div class="scroll"><table class="stack"><thead><tr><th>المنشأة</th><th>الجهة الفعلية</th><th>العدد</th></tr></thead><tbody>
+   ${st.outUnits.map(u=>`<tr><td>${esc(u.fac)}</td><td>${esc(u.unit)}</td><td class="n"><b>${nf(u.n)}</b></td></tr>`).join('')}</tbody></table></div></div>
+  <div class="panel"><h2>قائمة المتابعة: خارج التمريض أو يحتاج مراجعة</h2>
+   <div class="row" style="max-width:420px"><select id="hrFac" aria-label="المنشأة"><option value="all">كل المنشآت</option>${facs.map(f=>`<option ${f.f===hrFac?'selected':''}>${esc(f.f)}</option>`).join('')}</select></div>
+   <p class="note">${nf(out.length)} موظفًا${out.length>300?'، تُعرض أول 300':''}. الرقم الوظيفي فقط، بلا أسماء.</p>
+   <div class="scroll"><table class="stack"><thead><tr><th>الرقم</th><th>المسمى</th><th>المؤهل</th><th>منشأة الوظيفة</th><th>العمل الفعلي</th><th>التصنيف</th></tr></thead><tbody>
+   ${out.slice(0,300).map(r=>`<tr><td class="n"><b>${esc(r.emp)}</b></td><td>${esc(r.title)}</td><td>${esc(r.qual)}${r.highq?' <span class="pill warn">عالٍ</span>':''}</td><td>${esc(r.offFac)}${r.away?' <span class="pill warn">غير منشأته</span>':''}</td><td>${esc(r.actFac)}<br><span class="src">${esc(r.unit||'—')}</span></td><td><span class="pill ${CAT[r.cat][1]}">${CAT[r.cat][0]}</span></td></tr>`).join('')}</tbody></table></div></div>
+  <div class="panel"><h2>المؤهلات والتخصص</h2>
+   <p class="note">${nf(st.highq.length)} يحملون مؤهلًا عاليًا، منهم ${nf(st.highqMis.length)} خارج التمريض أو يحتاج مراجعة. و${nf(st.nonNur.length)} تخصصهم الدقيق غير تمريضي.</p>
+   <div class="scroll"><table class="stack"><thead><tr><th>الرقم</th><th>المؤهل</th><th>التخصص الدقيق</th><th>العمل الفعلي</th><th>التصنيف</th></tr></thead><tbody>
+   ${[...st.highqMis,...st.nonNur.filter(r=>!st.highqMis.includes(r))].slice(0,150).map(r=>`<tr><td class="n"><b>${esc(r.emp)}</b></td><td>${esc(r.qual)}</td><td>${esc(r.spec)}${r.nonNurSpec?' <span class="pill warn">غير تمريضي</span>':''}</td><td>${esc(r.actFac)}<br><span class="src">${esc(r.unit||'—')}</span></td><td><span class="pill ${CAT[r.cat][1]}">${CAT[r.cat][0]}</span></td></tr>`).join('')}</tbody></table></div></div>
+  <div class="panel"><h2>مخاطر القوى العاملة القادمة</h2><div class="grid">
+   <div><h3>عقود تنتهي خلال 90 يومًا</h3><p class="finding n">${nf(st.contract.length)}</p><p class="note">${[...new Set(st.contract.map(r=>r.actFac))].slice(0,4).map(esc).join('، ')}</p></div>
+   <div><h3>58 سنة فأكثر</h3><p class="finding n">${nf(st.older.length)}</p><p class="note">لتخطيط الإحلال مبكرًا</p></div>
+   <div><h3>رصيد إجازات 30 يومًا فأكثر بلا إجازة منذ سنة</h3><p class="finding n">${nf(st.leave.length)}</p><p class="note">مؤشر إرهاق محتمل، يُراجع مع خطة الإجازات</p></div>
+   <div><h3>يعملون في غير منشأة وظيفتهم</h3><p class="finding n">${nf(st.away.length)}</p><p class="note">مقارنة جهة الوظيفة بالجهة الفعلية</p></div></div></div>
+  ${can('hrRules')?`<div class="panel"><details><summary>قواعد التصنيف: ${nf(st.units.length)} جهة فعلية</summary>
+   <p class="note">التصنيف الآلي يقرأ اسم القسم في الجهة الفعلية. غيّر تصنيف أي جهة فيُطبق على كل موظفيها.</p>
+   <div class="scroll"><table class="stack"><thead><tr><th>المنشأة</th><th>الجهة</th><th>العدد</th><th>التصنيف</th></tr></thead><tbody>
+   ${st.units.map(u=>`<tr><td>${esc(u.fac)}</td><td>${esc(u.unit)}</td><td class="n">${nf(u.n)}</td><td><select data-over="${esc(u.k)}" aria-label="تصنيف الجهة" ${can('hrRules',2)?'':'disabled'}>${Object.keys(CAT).map(k=>`<option value="${k}" ${k===u.cat?'selected':''}>${CAT[k][0]}${k===u.auto&&HRover[u.k]?' (الآلي)':''}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div></details></div>`:''}`;
+}
+
+function vSafety(){
+  const r=S.incRate, tired=S.inc.filter(i=>(i.rest!=null&&i.rest<11)||i.nthNight>=3).length, mx=Math.max(r.ok,r.short,.01);
+  if(!S.inc.length)return `<div class="panel"><h2>بلاغات السلامة</h2><p class="finding">لا توجد بلاغات في فترة التحليل.</p><p class="note">أدخل البلاغات من <a href="#entry-inc">إدخال البيانات</a> فتُربط تلقائيًا بحال القسم وقت وقوعها.</p></div>`;
+  return `<div class="panel"><h2>بلاغات السلامة مربوطة بحال القسم وقت وقوعها</h2>
+  <p class="finding">معدل البلاغات في المناوبات الناقصة ${f1(r.short)} لكل 100 مناوبة ممرض، مقابل ${f1(r.ok)} في المناوبات المكتملة.</p>
+  <div class="bars"><div class="b"><span>مناوبات ناقصة</span><span class="tr"><span class="fl bad" style="width:${r.short/mx*100}%"></span></span><span class="n">${f1(r.short)}</span></div><div class="b"><span>مناوبات مكتملة</span><span class="tr"><span class="fl" style="width:${r.ok/mx*100}%"></span></span><span class="n">${f1(r.ok)}</span></div></div>
+  <p class="note">${tired} من ${S.inc.length} بلاغًا وقعت لممرض عائد بعد راحة أقل من 11 ساعة أو في ليلته الثالثة فأكثر.${MODE==='sample'?' البلاغات هنا تجريبية لعرض طريقة الربط.':''}</p>${ev('burn')}
+  <div class="scroll"><table class="stack"><thead><tr><th>التاريخ</th><th>القسم</th><th>المناوبة</th><th>النوع</th><th>المرضى لكل ممرض</th><th>التغطية</th><th>الممرض المعني</th><th>حاله قبل المناوبة</th></tr></thead><tbody>
+  ${S.inc.map(i=>`<tr><td class="n">${fmt(day(i.d))}</td><td>${un(i.u)}</td><td>${SLOTN[i.sl]} (${i.shiftH} س)</td><td>${esc(i.type)}</td><td class="n">${f1(i.ppn)} <span class="src">(المعتمد ${U[i.u].ratio})</span></td><td>${i.meet?'<span class="pill ok">مكتملة</span>':`<span class="pill bad">${i.on} من ${i.req}</span>`}</td><td class="n">${esc(i.nid)}</td><td>${i.rest!=null&&i.rest<11?`<span class="pill bad">راحة ${f1(i.rest)} س</span>`:''}${i.nthNight>=3?`<span class="pill bad">الليلة ${i.nthNight}</span>`:''}${!(i.rest!=null&&i.rest<11)&&i.nthNight<3?'<span class="pill ok">لا إرهاق ظاهر</span>':''}</td></tr>`).join('')}</tbody></table></div></div>`;
+}
+
+function vComp(){
+  if(S.compValid==null&&!S.licKnown)return `<div class="panel"><h2>الكفاءات والتراخيص</h2><p class="finding">لم تُدخل كفاءات أو تراخيص بعد.</p><p class="note">أدخلها من <a href="#entry-comp">إدخال البيانات</a>.</p></div>`;
+  const ranked=S.compStat.slice().sort((a,b)=>b.score-a.score);
+  return `<div class="panel"><h2>فجوات الكفاءات والمهارات والجدارات</h2>
+  <p class="note">نسبة من يحمل الكفاءة سارية بين من يتطلبها قسمه. الخانة الفارغة تعني أن القسم لا يتطلبها أو لم تُدخل.</p>
+  <div class="scroll"><table><thead><tr><th>الكفاءة</th>${UNITS.map(u=>`<th>${esc(u.n)}</th>`).join('')}</tr></thead><tbody>
+  ${S.compStat.filter(s=>s.per.some(Boolean)).map(s=>`<tr><td class="l">${esc(s.c.n)}</td>${s.per.map(x=>x?`<td class="cell"><span class="pill ${tone(x.valid,.9,.75)}">${pct(x.valid)}</span></td>`:'<td></td>').join('')}</tr>`).join('')}</tbody></table></div>
+  <h3>أولوية سد الفجوات حسب أثرها على سلامة المرضى</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>الكفاءة</th><th>الأثر على السلامة</th><th>عدد الفجوات</th><th>التوصية</th></tr></thead><tbody>
+  ${ranked.filter(s=>s.gap).slice(0,6).map(s=>`<tr><td><b>${esc(s.c.n)}</b></td><td>${['','منخفض','متوسط','عالٍ'][s.c.w]}</td><td class="n">${s.gap}</td><td>دورة أو تجديد خلال ${s.c.w===3?'30':'60'} يومًا، ومنع التكليف بالمهمة قبل التأهيل</td></tr>`).join('')}</tbody></table></div></div>
+  <div class="panel"><h2>التراخيص: منتهية أو تنتهي خلال 60 يومًا</h2>
+  ${S.lic.length?`<div class="scroll"><table class="stack"><thead><tr><th>الرقم</th><th>القسم</th><th>الحالة</th></tr></thead><tbody>
+  ${S.lic.map(p=>`<tr><td class="n"><b>${esc(p.id)}</b></td><td>${un(p.unit)}</td><td>${p.lic<=0?`<span class="pill bad">منتهٍ منذ ${-p.lic} يومًا</span>`:`<span class="pill warn">ينتهي بعد ${p.lic} يومًا</span>`}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">لا تراخيص منتهية أو قريبة الانتهاء.</p>'}</div>`;
+}
+
+function vVisits(){
+  const PL=plan.filter(x=>!ACC.facs||inScope(x.f));const st=[...new Set(PL.map(x=>x.f))].map(f=>({f,r:planStat(PL.filter(x=>x.f===f))}));
+  return `<div class="panel"><h2>الزيارات الميدانية والخطط التحسينية</h2>
+  <p class="note">نسبة الملاحظات المغلقة في مهلتها لكل منشأة. الملاحظات الأولى تجريبية، وما تضيفه يُحفظ في هذا الجهاز.</p>
+  <div class="bars">${st.map(s=>`<div class="b"><span>${esc(s.f)}</span><span class="tr"><span class="fl ${tone(s.r,.85,.6)}" style="width:${s.r*100}%"></span></span><span class="n">${pct(s.r)}</span></div>`).join('')}</div>
+  <div class="scroll"><table class="stack"><thead><tr><th>المنشأة</th><th>المجال</th><th>الملاحظة</th><th>الأولوية</th><th>الإجراء والمسؤول</th><th>المهلة</th><th>الحالة</th></tr></thead><tbody>
+  ${PL.slice().sort((a,b)=>(isOver(b)-isOver(a))||(a.closed!=null)-(b.closed!=null)||a.due-b.due).map(x=>`<tr><td>${esc(x.f)}</td><td>${esc(x.dom)}</td><td>${esc(x.obs)}</td><td><span class="pill ${x.pri==='عالية'?'bad':x.pri==='متوسطة'?'warn':'ok'}">${esc(x.pri)}</span></td><td>${esc(x.act)}<br><span class="src">${esc(x.own)}</span></td><td class="n">${fmt(new Date(T0.getTime()+x.due*864e5))}</td><td>${x.closed!=null?`<span class="pill ${x.closed<=x.due?'ok':'warn'}">${x.closed<=x.due?'أُغلقت في مهلتها':'أُغلقت متأخرة'}</span>`:`<span class="pill ${isOver(x)?'bad':'warn'}">${isOver(x)?'متأخرة '+(-x.due)+' يومًا':'جارية'}</span> ${can('visits',2)?'':'<!--'}<button class="btn g" data-close="${x.id}" style="min-height:36px;padding:4px 10px;font-size:14px">إغلاق</button>${can('visits',2)?'':'-->'}`}</td></tr>`).join('')}</tbody></table></div></div>
+  ${can('visits',2)?'':'<!--'}<div class="panel"><h2>إضافة ملاحظة وخطة تحسينية</h2>
+  <form id="addF"><div class="grid">
+   <label>المنشأة<input id="vf" list="facl" required placeholder="اسم المنشأة"><datalist id="facl">${[...new Set([...FAC,...(HR?HR.st.fac.map(f=>f.f):[])])].map(f=>`<option value="${esc(f)}">`).join('')}</datalist></label>
+   <label>المجال<select id="vd">${[...new Set(TPL.map(t=>t[0]))].map(d=>`<option>${esc(d)}</option>`).join('')}</select></label>
+   <label>الأولوية<select id="vp"><option>عالية</option><option>متوسطة</option><option>منخفضة</option></select></label>
+   <label>المهلة بالأيام<input id="vdue" type="number" min="1" value="30"></label></div>
+   <label style="display:block;margin-top:10px">الملاحظة<input id="vo" required></label>
+   <label style="display:block;margin-top:10px">الإجراء التحسيني<input id="va" required></label>
+   <label style="display:block;margin-top:10px">المسؤول<input id="vw" required placeholder="مثلًا: مدير التمريض"></label>
+   <div class="row" style="margin-top:12px"><button class="btn">إضافة للخطة</button></div></form></div>${can('visits',2)?'':'-->'}`;
+}
+
+function vAgents(){
+  const fat=staff.filter(p=>p.a.fat.length).length, worst=S.units.slice().sort((a,b)=>a.meet-b.meet)[0];
+  const top=S.compStat.slice().sort((a,b)=>b.score-a.score)[0];
+  const core=[['مدير التمريض الافتراضي','يستقبل الطلبات ويوزعها ويجمع توصية واحدة بمبرراتها، ويرصد التدخلات ومصدرها.','البوابة'],
+   ['نائب المدير','يراجع الإجازات مقابل الخطة السنوية والنقل مقابل الاحتياج.','البوابة'],
+   ['السكرتارية','تتابع إيميلات الإدارة الإقليمية ومهلها وتجهز الردود.','البوابة'],
+   ['المشرفون الأربعة','يحللون جداول فرقهم والتغطية مقابل النسب.',`أضعف تغطية: ${worst.u.n} (${pct(worst.meet)})`],
+   ['مشرف التعليم التمريضي','يتابع الكفاءات والتدريب والعائدين بمؤهلات عليا.',`الكفاءات السارية ${pct(S.compValid)}`],
+   ['مشرف الجودة','يدقق التقييمات ويقيس أثر القرارات ويعد التقارير.','التقرير الشهري']];
+  const spec=[['محلل الجداول والمناوبات','المشرفون',`${nur(fat)} بمؤشر إرهاق`,'hours'],
+   ['مخطط القوى العاملة','نائب المدير',HR?`${nf(HR.st.byCat.find(x=>x.k==='out').n)} موظفًا خارج التمريض في التجمع`:`${pct(S.slots.filter(s=>s.meet).length/Math.max(1,S.slots.length))} من المناوبات حققت النسبة`,HR?'hr':'chain'],
+   ['مسؤول الإجازات','نائب المدير',HR?`${nf(HR.st.leave.length)} برصيد متراكم بلا إجازة منذ سنة`:'64% من حالات الرفض موثقة',HR?'hr':'#'],
+   ['مسؤول الكفاءات العائدة','مشرف التعليم',HR?`${nf(HR.st.highqMis.length)} من حملة المؤهلات العليا يحتاجون مراجعة`:`${staff.filter(p=>p.ret&&(!p.fit||p.a.leak)).length} عائدين خارج مواقع مناسبة`,HR?'hr':'leak'],
+   ['محلل فجوات الكفاءات والجدارات','مشرف التعليم',S.compValid==null?'بانتظار إدخال الكفاءات':`${S.compStat.reduce((a,s)=>a+s.gap,0)} فجوة، أولها ${top.c.n}`,S.compValid==null?'entry-comp':'comp'],
+   ['متابع التراخيص والتصنيف','مشرف التعليم',S.licKnown?`${S.lic.length} تراخيص منتهية أو قريبة الانتهاء`:'بانتظار إدخال التراخيص',S.licKnown?'comp':'entry-comp'],
+   ['محلل التقييمات','مشرف الجودة','يعمل على سجل التقييمات في البوابة','#'],
+   ['محلل التجارب والقرارات','مشرف الجودة',`متوسط الأسبوع ${f1(S.units.reduce((a,u)=>a+u.avgWk,0)/Math.max(1,S.units.length))} ساعة`,'hours'],
+   ['مسؤول مكافحة العدوى وسلامة المرضى','مشرف الجودة',`${S.inc.length} بلاغًا مربوطة بحال القسم`,'safety'],
+   ['مسؤول المراسلات','السكرتارية','متوسط الرد 3.4 يوم (تجريبي)','#'],
+   ['محلل الزيارات الميدانية والخطط التحسينية','المدير الافتراضي ومدير الإدارة الإقليمية',`${plan.filter(isOver).length} ملاحظات متأخرة في ${new Set(plan.filter(isOver).map(x=>x.f)).size} منشآت`,'visits']];
+  return `<div class="panel"><h2>الموظفون الافتراضيون: 20 موظفًا</h2>
+  <p class="note">9 أدوار رئيسية (المشرفون الأربعة في بطاقة واحدة) و11 متخصصًا مساندًا. كل بطاقة تعرض آخر ما خرج به الموظف من التحليل الحالي.</p>
+  <h3>الأدوار الرئيسية</h3><div class="kpis">${core.map(c=>`<div class="kpi ok"><div class="t"><span>${esc(c[0])}</span></div><div class="c" style="color:var(--ink)">${esc(c[1])}</div><div class="c" style="margin-top:6px"><b>${esc(c[2])}</b></div></div>`).join('')}</div>
+  <h3>المتخصصون المساندون</h3><div class="kpis">${spec.map(c=>`<a class="kpi" href="${c[3]==='#'?PORTAL:'#'+c[3]}"><div class="t"><span>${esc(c[0])}</span></div><div class="c">يرفع إلى: ${esc(c[1])}</div><div class="c" style="margin-top:6px;color:var(--ink)"><b>${esc(c[2])}</b></div></a>`).join('')}</div></div>`;
+}
+
+/* ----- entry views ----- */
+const subTabs=v=>`<nav class="sub-tabs" aria-label="أنواع البيانات">${[['entry','جدول المناوبات'],['entry-comp','الكفاءات والتراخيص'],['entry-inc','بلاغات السلامة']].filter(([k])=>can(TF[k])).map(([k,n])=>`<a href="#${k}" ${k===v?'aria-current="page"':''}>${n}</a>`).join('')}</nav>
+  <div class="panel" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><span>${MODE==='real'?'<b>التحليل يعمل الآن على البيانات المُدخلة.</b>':'التحليل يعمل الآن على البيانات التجريبية.'} <span class="note">المسودات محفوظة في هذا الجهاز فقط.</span></span>
+  <span class="row">${can('entry',2)||can('entryComp',2)||can('entryInc',2)||ACC.admin?'':''}<button class="btn t" id="apply">تحليل البيانات المُدخلة</button>${MODE==='real'?'<button class="btn g" id="demo">العودة للبيانات التجريبية</button>':''}</span><p class="msg" id="amsg" style="width:100%;margin:0"></p></div>`;
+const unitChips=()=>`<div class="chips" role="group" aria-label="الجداول المحفوظة">${Object.values(E.units).filter(u=>!ACC.facs||inScope(u.fac)).map(u=>`<button data-pickunit="${esc(u.key)}" aria-pressed="${u.key===E.cur}">${esc(u.unit||'قسم بلا اسم')} · ${esc(u.month)}</button>`).join('')}${can('entry',2)?'<button data-newunit="1">+ جدول جديد</button>':''}</div>`;
+
+function vEntry(){
+  const u=E.units[E.cur];
+  const hrPick=HR?(()=>{const facs=[...new Set(HR.recs.filter(r=>r.cat==='clin'||r.cat==='nsvc'||r.cat==='sup').map(r=>r.actFac))].sort();
+    const fac=u?.fac&&facs.includes(u.fac)?u.fac:'';const units=fac?[...new Set(HR.recs.filter(r=>r.actFac===fac&&r.cat!=='out'&&r.cat!=='study').map(r=>r.unit||'(بدون قسم)'))].sort():[];
+    return `<div class="grid"><label>المنشأة من البيانات الأساسية<select id="hrF"><option value="">اختر</option>${facs.map(f=>`<option ${f===fac?'selected':''}>${esc(f)}</option>`).join('')}</select></label>
+     <label>القسم<select id="hrU"><option value="">اختر</option>${units.map(x=>`<option ${x===u?.unit?'selected':''}>${esc(x)}</option>`).join('')}</select></label></div>
+     <div class="row" style="margin-top:8px"><button class="btn g" id="pullHR">جلب طاقم القسم من البيانات الأساسية</button></div>`})():'<p class="note">لجلب الطاقم تلقائيًا ارفع ملف القوى العاملة في <a href="#hr">البيانات الأساسية</a>، أو اكتب الأرقام الوظيفية أدناه.</p>';
+  if(!u)return subTabs('entry')+`<div class="panel"><h2>جدول المناوبات الشهري</h2>${unitChips()}<p class="note" style="margin-top:12px">ابدأ بجدول جديد لقسم واحد وشهر واحد.</p></div>`;
+  const n=mdays(u.month), st=mstart(u.month), codes=u.sys===12?['D','N','O','V','A','S']:['M','E','L','O','V','A','S'];
+  if(!codes.includes(brush))brush=codes[0];
+  return subTabs('entry')+`<div class="panel"><h2>جدول المناوبات الشهري</h2>${unitChips()}
+   <h3>بيانات القسم</h3>${hrPick}
+   <div class="grid" style="margin-top:10px">
+    <label>المنشأة<input data-uf="fac" value="${esc(u.fac)}"></label>
+    <label>القسم<input data-uf="unit" value="${esc(u.unit)}"></label>
+    <label>الشهر<input type="month" data-uf="month" value="${esc(u.month)}"></label>
+    <label>نظام الدوام<select data-uf="sys"><option value="12" ${u.sys==12?'selected':''}>12 ساعة (صباحي 7-19، ليلي 19-7)</option><option value="9.5" ${u.sys==9.5?'selected':''}>9.5 ساعة (7، 14، 22)</option><option value="8" ${u.sys==8?'selected':''}>8 ساعات (7، 15، 23)</option></select></label>
+    <label>عدد الأسرّة<input type="number" min="1" data-uf="beds" value="${esc(u.beds)}"></label>
+    <label>المرضى لكل ممرض (المعتمد)<input type="number" min="1" step="0.5" data-uf="ratio" value="${esc(u.ratio)}"></label>
+    <label>نسبة الإشغال %<input type="number" min="1" max="100" data-uf="occ" value="${esc(u.occ)}"></label></div>
+   <label style="display:block;margin-top:10px">الأرقام الوظيفية للطاقم (رقم في كل سطر، ويمكن إضافة المسمى بعد فاصلة)<textarea id="roster" style="min-height:90px">${esc(u.staff.map(s=>s.id+(s.title?','+s.title:'')).join('\n'))}</textarea></label>
+   <div class="row" style="margin-top:8px"><button class="btn g" id="saveRoster">تحديث قائمة الطاقم</button><button class="btn g" id="delUnit">حذف هذا الجدول</button></div></div>
+  <div class="panel"><h2>الجدول: ${esc(u.unit||'القسم')} · ${esc(u.month)}</h2>
+   ${u.staff.length?`<p class="note">اختر نوع اليوم ثم اضغط على الخانات. الأرقام أسفل الجدول عدد المناوبين مقابل المطلوب.</p>
+   <div class="pal" role="group" aria-label="نوع اليوم">${codes.map(c=>`<button data-brush="${c}" aria-pressed="${c===brush}"><span class="c-${c}" style="display:inline-block;min-width:26px;border-radius:5px;padding:2px 4px">${LET[c]}</span> ${CODE[c]}</button>`).join('')}<button data-brush="" aria-pressed="${brush===''}">مسح</button></div>
+   <div class="row" style="margin-bottom:10px"><select id="pat" style="max-width:340px" aria-label="نمط التعبئة">${u.sys==12?'<option value="DDNNOOOO|4">دوري 4 فرق (ص ص ل ل ر ر ر ر)</option>':'<option value="MMEELOOO|8">دوري (ص ص م م ل ر ر ر)</option>'}<option value="fixed">صباحي ثابت من الأحد إلى الخميس</option></select><button class="btn g" id="fill">تعبئة الخانات الفارغة بالنمط</button><button class="btn g" id="copyCsv">نسخ الجدول CSV</button></div>
+   <div class="scroll" id="gridwrap">${gridHTML(u,n,st)}</div>
+   <details style="margin-top:10px"><summary>لصق جدول CSV</summary><p class="note">صف لكل موظف: الرقم الوظيفي ثم رموز الأيام بالترتيب (D N M E L O V A S، أو الحروف ص م ل ر إ ت مر).</p><textarea id="csvIn" dir="ltr"></textarea><button class="btn g" id="pasteCsv" style="margin-top:6px">قراءة الجدول</button></details>`:'<p class="note">أضف الطاقم أولًا.</p>'}
+   <p class="msg" id="emsg"></p></div>`;
+}
+function gridHTML(u,n,st){
+  const sl=u.sys==12?['D','N']:['M','E','L'], t=TIMES[u.sys];
+  const head=`<tr><th style="position:sticky;right:0;z-index:2">الموظف</th>${Array.from({length:n},(_,d)=>{const dt=new Date(st.getFullYear(),st.getMonth(),d+1);return`<th class="${[5,6].includes(dt.getDay())?'wk':''}">${d+1}<br>${WD[dt.getDay()]}</th>`}).join('')}<th>الساعات</th></tr>`;
+  const rows=u.staff.map(s=>{const c=u.codes[s.id]||[];return`<tr><td class="who">${esc(s.id)}${s.title?' <span class="src">'+esc(s.title.slice(0,18))+'</span>':''}</td>${Array.from({length:n},(_,d)=>`<td class="c-${c[d]||'x'}" data-e="${esc(s.id)}" data-d="${d}" tabindex="0" aria-label="${esc(s.id)} يوم ${d+1}: ${CODE[c[d]||'']}">${LET[c[d]||'']}</td>`).join('')}<td class="tot" data-tot="${esc(s.id)}">${hrsOf(u,c)} س</td></tr>`}).join('');
+  const pts=Math.round(u.beds*(u.occ/100)), req=Math.max(1,Math.ceil(pts/u.ratio));
+  const foot=sl.map(x=>`<tr class="foot"><td class="tot">${SLOTN[x]} (المطلوب ${req})</td>${Array.from({length:n},(_,d)=>{const k=u.staff.filter(s=>(u.codes[s.id]||[])[d]===x).length;return`<td class="${k<req?'short':''}" data-foot="${x}-${d}">${k}</td>`}).join('')}<td></td></tr>`).join('');
+  return `<table class="sched">${head}${rows}${foot}</table>`}
+const hrsOf=(u,c)=>f1(c.reduce((a,x)=>a+(TIMES[u.sys][x]?.[1]||0),0));
+function refreshFoot(u){const n=mdays(u.month),sl=u.sys==12?['D','N']:['M','E','L'],req=Math.max(1,Math.ceil(Math.round(u.beds*(u.occ/100))/u.ratio));
+  for(const x of sl)for(let d=0;d<n;d++){const el=document.querySelector(`[data-foot="${x}-${d}"]`);if(!el)continue;const k=u.staff.filter(s=>(u.codes[s.id]||[])[d]===x).length;el.textContent=k;el.className=k<req?'short':''}}
+
+let ccUnit=null;
+function vEntryComp(){
+  const units=Object.values(E.units);
+  if(!units.length)return subTabs('entry-comp')+`<div class="panel"><h2>الكفاءات والتراخيص</h2><p class="note">أنشئ جدول مناوبات لقسم أولًا، فيظهر طاقمه هنا.</p></div>`;
+  if(!E.units[ccUnit])ccUnit=E.cur&&E.units[E.cur]?E.cur:units[0].key;
+  const u=E.units[ccUnit], req=COMP.filter(c=>u.comps.includes(c.id));
+  const ST={valid:['سارية','ok'],expired:['منتهية','bad'],missing:['لا توجد','warn']};
+  return subTabs('entry-comp')+`<div class="panel"><h2>الكفاءات والتراخيص</h2>
+   <div class="chips">${units.map(x=>`<button data-ccunit="${esc(x.key)}" aria-pressed="${x.key===ccUnit}">${esc(x.unit||'قسم')} · ${esc(x.month)}</button>`).join('')}</div>
+   <h3>الكفاءات المطلوبة في هذا القسم</h3>
+   <div class="chips">${COMP.map(c=>`<button data-needc="${c.id}" aria-pressed="${u.comps.includes(c.id)}">${esc(c.n)}</button>`).join('')}</div>
+   <p class="note" style="margin-top:12px">اضغط خانة الكفاءة للتبديل: سارية ← منتهية ← لا توجد ← فارغة.</p>
+   ${u.staff.length?`<div class="scroll"><table><thead><tr><th>الرقم</th>${req.map(c=>`<th>${esc(c.n)}</th>`).join('')}<th>انتهاء الترخيص المهني</th></tr></thead><tbody>
+   ${u.staff.map(s=>{const m=E.comp[s.id]||{};return`<tr><td class="n"><b>${esc(s.id)}</b></td>${req.map(c=>`<td class="cell" data-cc="${esc(s.id)}|${c.id}" tabindex="0" style="cursor:pointer">${m[c.id]?`<span class="pill ${ST[m[c.id]][1]}">${ST[m[c.id]][0]}</span>`:'<span class="src">—</span>'}</td>`).join('')}<td><input type="date" data-lic="${esc(s.id)}" value="${esc(m.lic||'')}" aria-label="انتهاء ترخيص ${esc(s.id)}"></td></tr>`}).join('')}</tbody></table></div>`:'<p class="note">لا طاقم في هذا القسم بعد.</p>'}</div>`;
+}
+
+function vEntryInc(){
+  const units=Object.values(E.units);
+  if(!units.length)return subTabs('entry-inc')+`<div class="panel"><h2>بلاغات السلامة</h2><p class="note">أنشئ جدول مناوبات لقسم أولًا، فتُربط البلاغات بحاله وقت وقوعها.</p></div>`;
+  const u0=units.find(x=>x.key===E.cur)||units[0];
+  return subTabs('entry-inc')+`<div class="panel"><h2>إضافة بلاغ سلامة</h2>
+   <form id="incF"><div class="grid">
+    <label>التاريخ<input type="date" id="iDate" required value="${iso(T0)}"></label>
+    <label>القسم<select id="iUnit">${units.map(x=>`<option value="${esc(x.key)}" ${x.key===u0.key?'selected':''}>${esc(x.unit||'قسم')} · ${esc(x.month)}</option>`).join('')}</select></label>
+    <label>المناوبة<select id="iSlot">${(u0.sys==12?['D','N']:['M','E','L']).map(x=>`<option value="${x}">${SLOTN[x]}</option>`).join('')}</select></label>
+    <label>النوع<select id="iType">${TYPES.map(t=>`<option>${esc(t)}</option>`).join('')}</select></label>
+    <label>الرقم الوظيفي للممرض المعني (اختياري)<input id="iNid" list="nidl"><datalist id="nidl">${u0.staff.map(s=>`<option value="${esc(s.id)}">`).join('')}</datalist></label></div>
+    <div class="row" style="margin-top:12px"><button class="btn">إضافة البلاغ</button></div></form></div>
+  <div class="panel"><h2>البلاغات المُدخلة: ${E.inc.length}</h2>
+   ${E.inc.length?`<div class="scroll"><table class="stack"><thead><tr><th>التاريخ</th><th>القسم</th><th>المناوبة</th><th>النوع</th><th>الممرض</th><th></th></tr></thead><tbody>
+   ${E.inc.map((x,i)=>`<tr><td class="n">${esc(x.date)}</td><td>${esc(E.units[x.unit]?.unit||'—')}</td><td>${SLOTN[x.slot]}</td><td>${esc(x.type)}</td><td class="n">${esc(x.nid||'—')}</td><td><button class="btn g" data-delinc="${i}" style="min-height:36px;padding:4px 10px">حذف</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="note">لا بلاغات بعد.</p>'}</div>`;
+}
+
+const VIEWS={dashboard:vDashboard,chain:vChain,hours:vHours,leak:vLeak,hr:vHR,safety:vSafety,comp:vComp,visits:vVisits,agents:vAgents,entry:vEntry,'entry-comp':vEntryComp,'entry-inc':vEntryInc,imports:vImports,admin:vAdmin};
+const cur=()=>{const h=location.hash.slice(1);return VIEWS[h]?h:'dashboard'};
+function render(){pending=false;let v=cur();const vis=isLogin()?[]:TABS.filter(([k])=>canTab(k));
+  if(!can(TF[v]||v)){const f=v.startsWith('entry')?['entry','entry-comp','entry-inc'].find(k=>can(TF[k])):null;v=f||(vis[0]?vis[0][0]:null)}
+  const top=v&&v.startsWith('entry')?'entry':v;
+  $('#tabs').innerHTML=vis.map(([k,n])=>`<a href="#${k==='entry'&&!can('entry')?(can('entryComp')?'entry-comp':'entry-inc'):k}" ${k===top?'aria-current="page"':''}>${n}</a>`).join('');
+  $('#app').innerHTML=ACC.mode==='login'?vLogin():v?VIEWS[v]():vNoAccess();fillNames();
+  $('#sub').textContent=`المؤشرات وسلسلة الأثر على الطاقم وسلامة المرضى · ${fmt(day(0))} إلى ${fmt(day(DAYS-1))}`;
+  const b=$('#badge');b.textContent=MODE==='real'?'بيانات مُدخلة':'بيانات تجريبية';b.className='badge'+(MODE==='real'?' real':'');
+  save()}
+function save(){window.claude?.hot?.snapshot?.(()=>({plan,hUnit,selUnit,E,brush,ccUnit,HRover}))}
+const curU=()=>E.units[E.cur];
+function msg(id,t){const m=document.getElementById(id);if(m)m.textContent=t}
+
+document.addEventListener('click',e=>{
+  const t=e.target;let x;
+  if(t.closest('[data-pickunit],[data-unit],tr[data-id],[data-ccunit],[data-tpl]')){}
+  else if(t.closest('td[data-e],[data-newunit],[data-brush],#saveRoster,#pullHR,#delUnit,#fill,#pasteCsv')&&!can('entry',2))return;
+  else if(t.closest('td[data-cc],[data-needc]')&&!can('entryComp',2))return;
+  else if(t.closest('[data-delinc]')&&!can('entryInc',2))return;
+  else if(t.closest('[data-close]')&&!can('visits',2))return;
+  if(t.id==='logout'){if(SB)SB.auth.signOut().finally(goLogin);return}
+  if(x=t.closest('[data-libget]')){const it=ACC.library.find(z=>z.id===x.dataset.libget);if(!it||!SB)return;SB.storage.from('library').createSignedUrl(it.path,300,{download:it.name||true}).then(({data})=>{if(data?.signedUrl){const a=document.createElement('a');a.href=data.signedUrl;a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}});return}
+  if(x=t.closest('[data-mpw]')){const id=x.dataset.mpw;$('#pwbox').innerHTML=`<form id="pwF" class="row" style="margin-top:12px"><input type="hidden" id="pwid" value="${esc(id)}"><input id="pwv" type="password" minlength="8" required autocomplete="new-password" dir="ltr" placeholder="كلمة المرور الجديدة لـ ${esc(ACC.unames[id]||'')}" style="max-width:340px" aria-label="كلمة المرور الجديدة"><button class="btn g">حفظ</button></form>`;$('#pwv').focus();return}
+  if(x=t.closest('[data-tpl]')){navigator.clipboard.writeText(TPLS[x.dataset.tpl]).then(()=>{x.textContent='نُسخ القالب'},()=>{x.textContent='تعذر النسخ'});return}
+  if(t.id==='libup'){t.disabled=true;uploadLib().then(m=>{msg('libmsg',m);t.disabled=false},er=>{msg('libmsg',er?.message||'تعذر الرفع');t.disabled=false});return}
+  if(x=t.closest('[data-libdel]')){if(!x.dataset.sure){x.dataset.sure=1;x.textContent='تأكيد الحذف';return}const [uid,id]=x.dataset.libdel.split('|');delLib(uid,id).catch(()=>{});return}
+  if(x=t.closest('[data-addmem]')){const id=x.dataset.addmem;setMember(id,{role:$('#newRole').value,facs:[],active:true},'إضافة عضو').then(()=>msg('admmsg','أُضيف العضو.'),()=>msg('admmsg','تعذر الحفظ.'));uHits=[];$('#ures').innerHTML='';return}
+  if(x=t.closest('[data-mact]')){const m=ACC.members.find(z=>z.id===x.dataset.mact);setMember(m.id,{active:m.active===false},m.active===false?'تفعيل عضو':'إيقاف عضو').catch(()=>msg('admmsg','تعذر الحفظ.'));return}
+  if(x=t.closest('[data-mdel]')){if(!x.dataset.sure){x.dataset.sure=1;x.textContent='تأكيد';return}const id=x.dataset.mdel;if(ACC.mode==='supa'){fn({action:'delete',user_id:id}).then(()=>reloadSupaLists()).then(()=>render()).catch(er=>msg('admmsg',er.message));return}queue(()=>DB.doc('members/'+id).delete()).then(()=>logAct('حذف عضو','')).catch(()=>msg('admmsg','تعذر الحذف.'));return}
+  if(x=t.closest('[data-rdel]')){const k=x.dataset.rdel;delete ACC.roles[k];render();msg('admmsg','حُذف الدور. اضغط حفظ المصفوفة لاعتماده.');return}
+  if(t.id==='radd'){const n=$('#rname').value.trim();if(!n){msg('admmsg','اكتب اسم الدور.');return}ACC.roles['r'+Date.now().toString(36)]={name:n.slice(0,60),scope:$('#rscope').value,perms:{...allP(0),dashboard:1}};render();msg('admmsg','أُضيف الدور. حدد صلاحياته ثم اضغط حفظ المصفوفة.');return}
+  if(t.id==='rsave'){saveMatrix().then(()=>msg('admmsg','حُفظت مصفوفة الصلاحيات.'),()=>msg('admmsg','تعذر الحفظ.'));return}
+  if(t.id==='rreset'){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='تأكيد الاسترجاع';return}ACC.roles=clone(DEF_ROLES);saveMatrix().then(()=>{render();msg('admmsg','استُرجعت الإعدادات الأصلية.')});return}
+  if(x=t.closest('[data-unit]')){selUnit=x.dataset.unit;render();return}
+  if(x=t.closest('[data-close]')){plan.find(p=>p.id===+x.dataset.close).closed=0;persistPlan();render();return}
+  if(x=t.closest('tr[data-id]')){selN=x.dataset.id===selN?null:x.dataset.id;render();return}
+  if(x=t.closest('[data-pickunit]')){E.cur=x.dataset.pickunit;persist();render();return}
+  if(t.closest('[data-newunit]')){const u=newUnit();E.units[u.key]=u;E.cur=u.key;persist();render();return}
+  if(x=t.closest('[data-brush]')){brush=x.dataset.brush;document.querySelectorAll('[data-brush]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.brush===brush));save();return}
+  if(x=t.closest('td[data-e]')){const u=curU();if(!u)return;const id=x.dataset.e,d=+x.dataset.d,n=mdays(u.month);const c=u.codes[id]=u.codes[id]||Array(n).fill('');c[d]=brush;
+    x.className='c-'+(brush||'x');x.textContent=LET[brush];x.setAttribute('aria-label',`${id} يوم ${d+1}: ${CODE[brush]}`);
+    const tt=document.querySelector(`[data-tot="${CSS.escape(id)}"]`);if(tt)tt.textContent=hrsOf(u,c)+' س';refreshFoot(u);persist();return}
+  if(t.id==='saveRoster'){const u=curU();u.staff=$('#roster').value.split(/\r?\n/).map(l=>l.split(/[,،\t]/)).filter(a=>a[0]&&a[0].trim()).map(a=>({id:a[0].trim().slice(0,20),title:(a[1]||'').trim().slice(0,60)}));
+    u.staff=u.staff.filter((s,i,arr)=>arr.findIndex(z=>z.id===s.id)===i);persist();render();msg('emsg',`الطاقم: ${u.staff.length} موظفًا.`);return}
+  if(t.id==='pullHR'){const u=curU(),f=$('#hrF').value,un2=$('#hrU').value;if(!f||!un2){msg('emsg','اختر المنشأة والقسم.');return}
+    const rs=HR.recs.filter(r=>r.actFac===f&&(r.unit||'(بدون قسم)')===un2&&r.cat!=='out'&&r.cat!=='study');
+    u.fac=f;u.unit=un2;const have=new Set(u.staff.map(s=>s.id));for(const r of rs)if(!have.has(r.emp))u.staff.push({id:r.emp,title:r.title});persist();render();msg('emsg',`أُضيف ${rs.length} موظفًا من البيانات الأساسية.`);return}
+  if(t.id==='delUnit'){const u=curU();if(!t.dataset.sure){t.dataset.sure=1;t.textContent='اضغط مرة أخرى لتأكيد الحذف';return}delete E.units[u.key];E.inc=E.inc.filter(i=>i.unit!==u.key);E.cur=Object.keys(E.units)[0]||null;persist();render();return}
+  if(t.id==='fill'){const u=curU(),n=mdays(u.month),st=mstart(u.month),v=$('#pat').value;let k=0;
+    for(const s of u.staff){const c=u.codes[s.id]=u.codes[s.id]||Array(n).fill('');
+      for(let d=0;d<n;d++){if(c[d])continue;if(v==='fixed'){const wd=new Date(st.getFullYear(),st.getMonth(),d+1).getDay();c[d]=wd<=4?(u.sys==12?'D':'M'):'O'}else{const [p,m]=v.split('|');const off=+m===4?(k%4)*2:k%8;c[d]=p[(d+off)%8]}}k++}
+    persist();render();msg('emsg','عُبئت الخانات الفارغة. عدّل الاستثناءات يدويًا.');return}
+  if(t.id==='copyCsv'){const u=curU(),n=mdays(u.month);const txt=u.staff.map(s=>[s.id,...Array.from({length:n},(_,d)=>(u.codes[s.id]||[])[d]||'')].join(',')).join('\n');
+    navigator.clipboard.writeText(txt).then(()=>msg('emsg','نُسخ الجدول.'),()=>msg('emsg','تعذر النسخ. حدّد الجدول وانسخه يدويًا.'));return}
+  if(t.id==='pasteCsv'){const u=curU(),n=mdays(u.month),A={'ص':u.sys==12?'D':'M','م':'E','ل':u.sys==12?'N':'L','ر':'O','إ':'V','ا':'V','ت':'A','مر':'S'};let ok=0,bad=0;
+    for(const l of $('#csvIn').value.split(/\r?\n/)){const a=l.split(/[,،\t;]/).map(z=>z.trim());if(!a[0])continue;const id=a[0].slice(0,20);
+      const c=a.slice(1,n+1).map(z=>{const y=A[z]||z.toUpperCase();return y in CODE?y:null});if(c.some(z=>z===null)){bad++;continue}while(c.length<n)c.push('');
+      if(!u.staff.some(s=>s.id===id))u.staff.push({id,title:''});u.codes[id]=c;ok++}
+    persist();render();msg('emsg',`قُرئ ${ok} صفًا${bad?' وتُرك '+bad+' صفًا فيه رموز غير معروفة':''}.`);return}
+  if(t.id==='apply'){const w=applyEntry();if(w==='لا توجد جداول فيها مناوبات بعد.'){msg('amsg',w);return}render();msg('amsg',w||'حُللت البيانات المُدخلة. افتح لوحة المتابعة.');return}
+  if(t.id==='demo'){sample();analyze();render();return}
+  if(x=t.closest('[data-ccunit]')){ccUnit=x.dataset.ccunit;render();return}
+  if(x=t.closest('[data-needc]')){const u=E.units[ccUnit],id=x.dataset.needc;u.comps=u.comps.includes(id)?u.comps.filter(z=>z!==id):[...u.comps,id];persist();render();return}
+  if(x=t.closest('td[data-cc]')){const [id,c]=x.dataset.cc.split('|');const m=E.comp[id]=E.comp[id]||{};const seq=[undefined,'valid','expired','missing'];m[c]=seq[(seq.indexOf(m[c])+1)%4];if(!m[c])delete m[c];persist();render();return}
+  if(x=t.closest('[data-delinc]')){E.inc.splice(+x.dataset.delinc,1);persist();render();return}
+});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const r=e.target.closest?.('tr[data-id],td[data-e],td[data-cc]');if(r){e.preventDefault();r.click()}});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.perm){const [k,f]=t.dataset.perm.split('|');ACC.roles[k].perms[f]=+t.value;return}
+  if(t.dataset.mrole){setMember(t.dataset.mrole,{role:t.value},'تغيير دور عضو').catch(()=>msg('admmsg','تعذر الحفظ.'));return}
+  if(t.dataset.mfacs){setMember(t.dataset.mfacs,{facs:t.value.split(/[,،]/).map(z=>z.trim()).filter(Boolean).slice(0,20)},'تحديد منشآت عضو').catch(()=>msg('admmsg','تعذر الحفظ.'));return}
+  const imp={impSched:[importSched,'msgSched','entry'],impComp:[importComp,'msgComp','entryComp'],impInc:[importInc,'msgInc','entryInc'],impVis:[importVisits,'msgVis','visits']}[t.id];
+  if(imp&&t.files[0]){if(!can(imp[2],2))return;msg(imp[1],'جارٍ القراءة…');imp[0](t.files[0]).then(m=>{msg(imp[1],m);t.value=''},er=>msg(imp[1],'تعذرت القراءة: '+(er?.message||'')));return}
+  if(t.id==='hUnit'){hUnit=t.value;selN=null;render()}
+  else if(t.id==='hrFac'){hrFac=t.value;render()}
+  else if(t.id==='hrfile'&&t.files[0]){readHR(t.files[0]).catch(err=>msg('hrmsg','تعذرت قراءة الملف: '+err.message))}
+  else if(t.dataset.over){if(!can('hrRules',2))return;const a=t.value;HRover[t.dataset.over]=a;hrAnalyze();save();render()}
+  else if(t.id==='hrF'){curU().fac=t.value;persist();render()}
+  else if(t.dataset.uf){if(!can('entry',2))return;const u=curU(),k=t.dataset.uf;let v=t.value;if(['beds','ratio','occ'].includes(k))v=Math.max(+t.min||0,+v||0)||u[k];if(k==='sys'){v=+v;const map=v==12?{M:'D',E:'D',L:'N'}:{D:'M',N:'L'};for(const id in u.codes)u.codes[id]=u.codes[id].map(c=>map[c]||c)}
+    if(k==='month'&&!/^\d{4}-\d{2}$/.test(v))return;u[k]=v;persist();if(['sys','month','beds','ratio','occ'].includes(k))render()}
+  else if(t.dataset.lic){if(!can('entryComp',2))return;const m=E.comp[t.dataset.lic]=E.comp[t.dataset.lic]||{};m.lic=t.value;persist()}
+  else if(t.id==='iUnit'){E.cur=t.value;persist();render()}
+});
+document.addEventListener('submit',e=>{e.preventDefault();const g=i=>document.getElementById(i).value.trim();
+  const id=e.target.id;
+  if(id==='loginF'){const u=g('lu').toLowerCase(),pw=document.getElementById('lp').value;msg('lmsg','جارٍ الدخول…');SB.auth.signInWithPassword({email:u+'@'+UDOM,password:pw}).then(({data,error})=>{if(error){msg('lmsg','اسم المستخدم أو كلمة المرور غير صحيحة.');return}loadSupa(data.session)});return}
+  if(id==='bootF'){msg('bmsg','جارٍ الإعداد…');const u=g('bu').toLowerCase(),pw=document.getElementById('bp').value;fn({action:'bootstrap',code:g('bc'),username:u,password:pw}).then(()=>SB.auth.signInWithPassword({email:u+'@'+UDOM,password:pw})).then(({data,error})=>{if(error)throw error;loadSupa(data.session)}).catch(er=>msg('bmsg',er.message));return}
+  if(id==='newUF'){const facs=g('nf').split(/[,،]/).map(z=>z.trim()).filter(Boolean);fn({action:'create',username:g('nu').toLowerCase(),password:document.getElementById('np').value,role:g('nr'),facs}).then(()=>reloadSupaLists()).then(()=>{render();msg('admmsg','أُنشئ الحساب.')}).catch(er=>{msg('admmsg',er.message)});return}
+  if(id==='pwF'){fn({action:'reset',user_id:g('pwid'),password:document.getElementById('pwv').value}).then(()=>{$('#pwbox').innerHTML='<p class="msg">تم تعيين كلمة المرور الجديدة.</p>'}).catch(er=>{$('#pwbox').insertAdjacentHTML('beforeend','<p class="msg">'+esc(er.message)+'</p>')});return}
+  if(id==='myPwF'){SB.auth.updateUser({password:document.getElementById('mp1').value}).then(({error})=>msg('mpmsg',error?'تعذر التغيير: '+error.message:'تم تغيير كلمة المرور.'));return}
+  if(e.target.id==='addF'&&can('visits',2)){plan.push({id:Math.max(0,...plan.map(p=>p.id))+1,f:g('vf'),dom:g('vd'),pri:g('vp'),obs:g('vo'),act:g('va'),own:g('vw'),v:0,due:Math.max(1,+g('vdue')||30),closed:null});persistPlan();render()}
+  if(e.target.id==='incF'&&can('entryInc',2)){E.inc.push({date:g('iDate'),unit:g('iUnit'),slot:g('iSlot'),type:g('iType'),nid:g('iNid').slice(0,20)});persist();render();msg('emsg','')}});
+function persistPlan(){try{localStorage.setItem('vno-plan-v1',JSON.stringify(plan))}catch(e){}save()}
+document.addEventListener('input',e=>{if(e.target.id!=='usearch'||!USER)return;USER.search(e.target.value.trim()).then(h=>{const box=$('#ures');if(!box)return;const have=new Set(ACC.members.map(m=>m.id));box.innerHTML='';for(const p of h){if(!p.id)continue;const b=document.createElement('button');b.dataset.addmem=p.id;b.disabled=have.has(p.id);b.textContent=(p.name||'مستخدم')+(have.has(p.id)?' (عضو)':' + إضافة');box.appendChild(b)}})});
+document.addEventListener('focusin',e=>{if(e.target.id==='usearch'&&USER&&!e.target.value)e.target.dispatchEvent(new Event('input',{bubbles:true}))});
+addEventListener('hashchange',render);
+addEventListener('claude:export',e=>{if(!can('export'))return;const v=cur();if(v==='hr'&&HR)e.detail.setRows?.('table',HR.recs.filter(r=>r.cat==='out'||r.cat==='rev').map(r=>({'الرقم':r.emp,'المسمى':r.title,'المؤهل':r.qual,'منشأة الوظيفة':r.offFac,'المنشأة الفعلية':r.actFac,'الجهة الفعلية':r.unit,'التصنيف':CAT[r.cat][0]})));
+  else e.detail.setRows?.('table',staff.map(p=>({'الرقم':p.id,'القسم':U[p.unit]?.n,'الجدول':p.codes.map(c=>LET[c]||'-').join(' '),'التسرب':p.a.leak||'','مؤشرات الإرهاق':p.a.fat.join('، ')})))});
+
+function start(d){
+  try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s&&s.units)E=s}catch(e){}
+  if(d?.E?.units)E=d.E;
+  sample();samplePlan();
+  try{const p=JSON.parse(localStorage.getItem('vno-plan-v1')||'null');if(Array.isArray(p))plan=p}catch(e){}
+  if(Array.isArray(d?.plan))plan=d.plan;if(d?.hUnit)hUnit=d.hUnit;if(d?.selUnit)selUnit=d.selUnit;if(d?.brush!=null)brush=d.brush;if(d?.ccUnit)ccUnit=d.ccUnit;if(d?.HRover)HRover=d.HRover;
+  analyze();render();initAccess()}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
